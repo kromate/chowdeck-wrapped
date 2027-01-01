@@ -70,10 +70,78 @@ function meter(s){
  })
  $('numbers').replaceChildren(dl,bars)
 }
+function sharePreview(){
+ if(step!==6||!year)return
+ const info=year,title=panels[5].heading,paper=colors[panels[5].sheet]
+ const canvas=document.createElement('canvas')
+ canvas.width=1080;canvas.height=1350;canvas.className='shareCard'
+ canvas.role='img'
+ canvas.setAttribute('aria-label',[$('mode').textContent,title,info.orders+' completed orders',info.vendors+' spots',info.weekend+' weekend orders',info.afterDark+' late orders'].join(', '))
+ const c=canvas.getContext('2d')
+ const ink='#15150e'
+ function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function type(value,x,y,size,color=ink,max=970,face='Press, Impact, sans-serif'){
+  c.font='800 '+size+'px '+face;c.fillStyle=color;c.fillText(String(value),x,y,max)
+ }
+ const body='Letter, Arial, sans-serif'
+ box(0,0,1080,1350,paper[0])
+ c.save()
+ c.beginPath();c.moveTo(0,0);c.lineTo(1080,0);c.lineTo(1080,530);c.lineTo(0,595);c.closePath();c.clip()
+ c.drawImage(active,0,-218,1080,1080)
+ c.restore()
+ c.beginPath();c.moveTo(0,595);c.lineTo(1080,530);c.lineWidth=10;c.strokeStyle=ink;c.stroke()
+ box(46,48,366,88,ink);box(40,42,366,88,paper[1])
+ type($('mode').textContent.toUpperCase(),64,102,40,ink,319,body)
+ type('MY 2026 ON CHOWDECK',56,674,62)
+ type(title.toUpperCase(),51,807,147,paper[2])
+ const values=[[info.orders,'Completed orders'],[info.vendors,'Different spots'],[info.weekend,'Weekend orders'],[info.afterDark,'Late orders']]
+ values.forEach(([value,label],i)=>{
+  const x=i%2?564:56,y=i<2?842:1019
+  box(x,y,459,4,ink)
+  type(value,x,y+99,104,ink,433)
+  type(label,x,y+149,36,ink,438,body)
+ })
+ box(0,1211,1080,139,ink)
+ type('ALLWORLD COMICS',56,1279,52,paper[0])
+ type('joinallworld.com/chowdeck',555,1278,33,paper[1],465,body)
+ type('Independent recap. Not an official Chowdeck year in review.',56,1322,26,paper[0],960,body)
+ modal('Share my stats',[])
+ const status=text('Only this card will be shared.');status.role='status'
+ const actions=document.createElement('div');actions.className='shareActions'
+ const save=button('Save image',()=>{},true)
+ save.disabled=true
+ const again=button('Read again',()=>{$('modal').close();show(0);$('next').focus()})
+ actions.append(save,again)
+ $('details').append(canvas,status,actions)
+ $('modal').scrollTop=0
+ const unavailable=()=>{status.textContent='Image export is unavailable here. You can take a screenshot of the card.';save.hidden=true}
+ try{
+  canvas.toBlob(blob=>{
+   if(!$('modal').open||!canvas.isConnected||info!==year)return
+   if(!blob){unavailable();return}
+   const file=new File([blob],personal?'my-2026.png':'sample-2026.png',{type:'image/png'})
+   function download(){
+    const a=document.createElement('a')
+    a.download=file.name;a.href=URL.createObjectURL(file)
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+   }
+   save.disabled=false
+   save.onclick=download
+   if(navigator.canShare?.({files:[file]})){
+    save.textContent='Share image'
+    save.onclick=async()=>{
+     try{await navigator.share({files:[file]})}
+     catch(e){if(e.name!=='AbortError'){status.textContent='Sharing is unavailable. You can save the card instead.';save.textContent='Save image';save.onclick=download}}
+    }
+   }
+  },'image/png')
+ }catch{unavailable()}
+}
 function actionLabel(title){$('next').querySelector('span').textContent=title}
 function drop(){
   clearTimeout(idle)
   personal=false;year=null;panels=[];step=-1
+  if($('details').querySelector('.shareCard'))$('details').replaceChildren()
   $('numbers').replaceChildren()
 }
 function cover(animate=true){
@@ -116,7 +184,7 @@ function show(n){
  headline(stats?[p.heading]:lines.length>1?[lines.slice(0,split).join(' '),lines.slice(split).join(' ')]:[p.heading])
  $('narrative').textContent=p.body
  if(stats)meter(year)
- actionLabel(stats?'Read again':n===5?'See my stats':'Next panel')
+ actionLabel(stats?'Share stats':n===5?'See my stats':'Next panel')
  picture(p.sheet,p.panel)
  scrollTo(0,0)
 }
@@ -239,7 +307,7 @@ $('source').onclick=()=>{
    label.textContent=file;pre.tabIndex=0;pre.textContent=src;d.append(label,pre);$('details').append(d)
  }
 }
-$('modal').addEventListener('close',()=>{if(!$('modal').open)stopJob()})
+$('modal').addEventListener('close',()=>{if(!$('modal').open){stopJob();$('details').replaceChildren()}})
 $('close').onclick=()=>{stopJob();$('modal').close()}
 $('mine').onclick=help
 $('expand').hidden=!document.fullscreenEnabled
@@ -254,7 +322,7 @@ document.addEventListener('fullscreenchange',()=>{
  $('expand').setAttribute('aria-label',$('expand').title)
 })
 $('home').onclick=()=>cover()
-$('next').onclick=next
+$('next').onclick=()=>step===6?sharePreview():next()
 $('back').onclick=previous
 $('stats').onclick=()=>personal?cover():show(6)
 document.addEventListener('keydown',e=>{

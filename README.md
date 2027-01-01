@@ -10,6 +10,10 @@ Use one row per order with unique order_id, created_at, vendor_name and status. 
 
 Successful, completed and delivered orders count. Repeated IDs, ambiguous columns, unknown statuses or invalid dates stop the import. Up to 10,000 input rows and 5,000 completed orders in 2026 are supported. Vendor names are normalized and grouped. A branch may share a name. Weekend means Saturday or Sunday. Late orders start at 22:00 and end before 05:00. All calculations use Lagos time. The comic does not infer spending, gender or nutrition.
 
+## Share an issue
+
+On the final panel, **Share stats** opens a preview of a PNG generated in your browser. It contains the edition label, illustration, comic title, completed orders, different spots, weekend and late counts. Choose Share image or Save image to export. This never includes vendor names, order IDs, login details or a private recap link.
+
 ## Connection test
 
 The optional production-only connection uses [Chowdeck authorization](https://chowdeck-api.readme.io/docs/mcp-authentication) with PKCE and orders:read. Only enter a verification code on Chowdeck. The browser uses the published authorization and token endpoints. No GoalMatic account or customer-login proxy is involved.

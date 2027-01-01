@@ -125,8 +125,8 @@ pre{font:13px/1.6 monospace;max-height:38dvh;white-space:pre-wrap;overflow-wrap:
  #spread[data-view=cover] #stage{min-height:35svh}
  #spread[data-view=story] #stage{min-height:35svh}
  #spread[data-view=stats] #stage{min-height:22svh}
- #page:before{top:-12px;height:42px}
- #progress{top:-38px;z-index:2}
+ #page:before{top:-12px;height:120%;border-bottom:0}
+ #progress{top:-30px;z-index:2}
  #progress button:before{box-shadow:0 0 0 2px var(--paper)}
  #ink canvas{object-position:var(--crop) 32%}
  #spread[data-view=stats] #ink canvas{object-position:50% 39%}
@@ -240,3 +240,10 @@ body:has(#modal[open]){overflow:hidden}
  #spread[data-view=cover] #mine{font-size:14px;padding-inline:8px}
  #spread[data-view=cover] #next svg{display:none}
 }
+
+.shareCard{display:block;width:auto;max-width:100%;height:auto;max-height:52dvh;margin:14px auto 0;border:2px solid}
+#details .shareCard+p{text-align:center;font-size:15px;margin:14px 0 8px}
+.shareActions{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
+#details .shareActions button{margin:4px 0}
+#details .shareActions [hidden]{display:none}
+@media(max-width:360px){#details .shareActions{gap:11px}#details .shareActions button{font-size:14px}}
