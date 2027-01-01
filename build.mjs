@@ -27,7 +27,9 @@ if (skin) {
   content['comic.css']=content['comic.css'].replace(/^@font-face.*\n/gm,'')
   content['index.html']=content['index.html'].replace(/<link rel="preload"[^>]*>/,'')
 }
-const code = Object.entries({...content,...extra}).filter(([key])=>key!=='robots.txt')
+const serverFiles = ['worker.mjs','chowdeck.mjs','recap.mjs']
+const serverCode = Object.fromEntries(serverFiles.map(name=>[name,read(join(root,name),'utf8')]))
+const code = Object.entries({...content,...serverCode,...extra}).filter(([key])=>key!=='robots.txt')
 const program = 'window.comicFormat='+JSON.stringify(skin?'webp':'svg')+';\nwindow.readerSource='+JSON.stringify(code)+';\n'
 if(existsSync(out))throw Error('Please use a new output folder.')
 mkdirSync(out)

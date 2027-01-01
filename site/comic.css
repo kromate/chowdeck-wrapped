@@ -215,19 +215,48 @@ pre{font:13px/1.6 monospace;max-height:38dvh;white-space:pre-wrap;overflow-wrap:
  #numbers dt,#numbers dd{padding:2px 0}
 }
 
-/* The comic keeps a single native modal for sharing, import and source. */
+/* The comic keeps a single native modal for account connection, sharing, import and source. */
 #details a,#details .textAction{color:var(--hero);text-decoration:underline;text-underline-offset:3px;font-size:16px;line-height:1.4;font-weight:700}
 #details a{display:inline-flex;align-items:center;min-height:44px}
 #details .textAction{padding:0;margin-right:18px}
-#details .comicAction{display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;min-height:50px;color:var(--paper);background:var(--black);font:750 17px/1.3 Letter,Arial,sans-serif;border:2px solid var(--black);box-shadow:4px 4px var(--hero);padding:10px 14px;margin:16px 4px 18px 0;text-align:center}
+#details .comicAction{display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;min-height:50px;width:100%;color:var(--paper);background:var(--black);font:750 17px/1.3 Letter,Arial,sans-serif;border:2px solid var(--black);box-shadow:4px 4px var(--hero);padding:10px 14px;margin:16px 0 18px;text-align:center}
+#details .comicAction:hover:not(:disabled){background:var(--hero)}
+#details .comicAction:disabled{opacity:.45;cursor:not-allowed;box-shadow:2px 2px #8a8170}
 .comicAction input{width:100%;height:100%;inset:0;position:absolute;opacity:0;cursor:pointer}
 .comicAction:focus-within{outline:3px solid var(--hero);outline-offset:5px}
-#details .notice{background:var(--mark);padding:12px;border-left:4px solid;font-weight:650}
+#details .notice{background:var(--mark);padding:12px 14px;border:2px solid var(--black);border-left:5px solid var(--black);font-weight:650;font-size:15px;line-height:1.45}
+#details .notice.error{background:#ffe1db;border-left-color:#a42b16;color:#4f1006}
+#details .riskBox{background:#fffdf4;border:2px solid var(--black);padding:12px 14px;margin:12px 0;box-shadow:3px 3px var(--black)}
+#details .riskBox p{margin:7px 0;font-size:14.5px;line-height:1.45}
+#details .riskBox p:first-child{margin-top:0}
+#details .riskBox p:last-child{margin-bottom:0}
+#details .riskBox a{min-height:auto;display:inline;font-size:inherit}
+#details .consentCheck{display:flex;align-items:flex-start;gap:11px;margin:12px 0 4px;padding:11px 13px;border:2px solid var(--black);background:var(--mark);cursor:pointer;font-size:14.5px;line-height:1.38;font-weight:700}
+#details .consentCheck input{flex:none;width:21px;height:21px;margin:1px 0 0;accent-color:var(--black);cursor:pointer}
+#details .consentCheck:has(:focus-visible){outline:3px solid #1264db;outline-offset:3px}
+#details .connectForm{display:grid;gap:12px;margin:14px 0 4px}
+#details .fieldLabel{display:block;font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-bottom:6px}
+#details .phoneRow{display:grid;grid-template-columns:minmax(122px,auto) minmax(0,1fr);gap:10px}
+#details .comicInput,#details .comicSelect{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--black);background:#fffef8;color:var(--black);font:700 17px/1.2 Letter,Arial,sans-serif;border-radius:0;box-shadow:2px 2px var(--black)}
+#details .comicInput:focus-visible,#details .comicSelect:focus-visible{outline:3px solid #1264db;outline-offset:3px}
+#details .comicInput.otpInput{font:800 28px/1.2 Press,Impact,sans-serif;letter-spacing:.3em;text-align:center;padding:12px 14px}
+#details .connectActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:4px}
+#details .connectActions .textAction{margin-right:0}
+#details .connectForm .comicAction{margin:6px 0 4px}
 #details details[open]{padding-bottom:16px}
 #details details p{margin:5px 0}
 #details details a{line-height:1.4}
 #modal{overscroll-behavior:contain}
 body:has(#modal[open]){overflow:hidden}
+@media(max-width:460px){
+ dialog{padding:18px}
+ dialog h2{font-size:28px}
+ #details .riskBox{padding:10px 12px;margin:10px 0}
+ #details .riskBox p{font-size:13.5px;line-height:1.4;margin:6px 0}
+ #details .consentCheck{padding:10px 12px;margin:10px 0 2px;font-size:13.5px}
+ #details .comicAction{margin:10px 0 10px;min-height:46px;font-size:16px}
+ #details .phoneRow{grid-template-columns:1fr}
+}
 @media(max-width:420px),(orientation:landscape) and (max-height:540px){
  #details p{line-height:1.4;margin:12px 0}
 }

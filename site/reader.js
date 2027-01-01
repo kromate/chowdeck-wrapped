@@ -1,4 +1,4 @@
-// Allworld Comics. No sign-in or background history requests.
+// Allworld Comics. Optional disclosure-gated Chowdeck OTP recap, plus local order-file and sample modes.
 (()=>{
 'use strict'
 const $=id=>document.getElementById(id)
@@ -218,11 +218,325 @@ function previous(){if(step===0&&!personal)cover();else if(step>0)show(step-1)}
 function modal(title,paras){
  $('modalTitle').textContent=title
  $('details').replaceChildren(...paras.map(text=>{const p=document.createElement('p');p.textContent=text;return p}))
- $('modal').showModal()
+ if(!$('modal').open)$('modal').showModal()
 }
 let job=null
 function stopJob(){
  if(job){job.abort();job=null}
+}
+const connectState={consent:false,countryCode:'NG',phone:'',maskedPhone:'',resendTimer:null,resendLeft:0}
+function clearResendTimer(){
+ if(connectState.resendTimer){clearInterval(connectState.resendTimer);connectState.resendTimer=null}
+ connectState.resendLeft=0
+}
+function resetConnect(){
+ clearResendTimer()
+ connectState.consent=false
+ connectState.phone=''
+ connectState.maskedPhone=''
+}
+async function apiPost(endpoint,payload,signal){
+ const res=await fetch('/chowdeck/api/'+endpoint,{
+  method:'POST',
+  credentials:'omit',
+  cache:'no-store',
+  referrerPolicy:'no-referrer',
+  headers:{'Content-Type':'application/json','X-Requested-With':'AllworldComics'},
+  body:JSON.stringify(payload),
+  signal
+ })
+ let data=null
+ try{data=await res.json()}catch{}
+ if(!res.ok){
+  const err=new Error(data?.message||'Could not reach the recap service. Please try again.')
+  err.code=data?.error||'request_failed'
+  throw err
+ }
+ return data
+}
+function noticeEl(msg,isError=false){
+ const el=text(msg)
+ el.className=isError?'notice error':'notice'
+ el.role=isError?'alert':'status'
+ return el
+}
+function openConnectDisclosure(){
+ stopJob()
+ resetConnect()
+ modal('Connect your Chowdeck account',[])
+ const details=$('details')
+ const box=document.createElement('div')
+ box.className='riskBox'
+ const p1=document.createElement('p')
+ const s1=document.createElement('strong');s1.textContent='Independent app: '
+ p1.append(s1,'Built by Allworld, not an official Chowdeck feature.')
+ const p2=document.createElement('p')
+ const s2=document.createElement('strong');s2.textContent='Account & terms risk: '
+ p2.append(s2,'Signing in with your Chowdeck phone and code temporarily creates a full customer session. Chowdeck’s ',link('Terms of Use','https://www.chowdeck.com/terms'),' require keeping login details confidential and make you responsible for account activity.')
+ const p3=document.createElement('p')
+ const s3=document.createElement('strong');s3.textContent='Zero retention: '
+ p3.append(s3,'Our server reads completed 2026 orders in memory, calculates summary counts only, and immediately discards your phone, code, token, and orders. Nothing is stored or logged. Audit the code in View source.')
+ box.append(p1,p2,p3)
+
+ const checkLabel=document.createElement('label')
+ checkLabel.className='consentCheck'
+ const checkbox=document.createElement('input')
+ checkbox.type='checkbox';checkbox.id='consentAck'
+ const checkText=document.createElement('span')
+ checkText.textContent='I understand these risks and want to connect my Chowdeck account.'
+ checkLabel.append(checkbox,checkText)
+
+ const proceed=button('Continue to login',()=>{
+  if(!checkbox.checked)return
+  connectState.consent=true
+  openPhoneStep()
+ },true)
+ proceed.id='consentContinue'
+ proceed.disabled=true
+ checkbox.onchange=()=>{proceed.disabled=!checkbox.checked}
+
+ const fallbacks=document.createElement('div')
+ fallbacks.className='connectActions'
+ fallbacks.append(
+  button('Use order file',()=>{$('modal').close();help()}),
+  button('No, read sample',()=>{$('modal').close();$('next').click();$('headline').focus()})
+ )
+
+ details.append(box,checkLabel,proceed,fallbacks)
+ $('modal').scrollTop=0
+ checkbox.focus({preventScroll:true})
+}
+function openPhoneStep(note='',isError=false){
+ if(!connectState.consent){openConnectDisclosure();return}
+ stopJob()
+ clearResendTimer()
+ modal('Enter your Chowdeck phone',[])
+ const details=$('details')
+ if(note)details.append(noticeEl(note,isError))
+
+ const intro=text('Chowdeck will send a one-time login code to this number. We discard it right after generating your 2026 recap.')
+ const form=document.createElement('form')
+ form.className='connectForm'
+ form.noValidate=true
+
+ const label=text('Chowdeck phone number','label')
+ label.className='fieldLabel'
+ label.htmlFor='connectPhone'
+
+ const row=document.createElement('div')
+ row.className='phoneRow'
+
+ const select=document.createElement('select')
+ select.id='connectCountry'
+ select.className='comicSelect'
+ select.setAttribute('aria-label','Country code')
+ for(const [code,name] of [['NG','NG (+234)'],['GH','GH (+233)']]){
+  const opt=document.createElement('option')
+  opt.value=code;opt.textContent=name
+  if(code===connectState.countryCode)opt.selected=true
+  select.append(opt)
+ }
+
+ const input=document.createElement('input')
+ input.id='connectPhone'
+ input.className='comicInput'
+ input.type='tel'
+ input.inputMode='tel'
+ input.autocomplete='tel-national'
+ input.maxLength=24
+ input.value=connectState.phone
+ const syncPlaceholder=()=>{input.placeholder=select.value==='GH'?'024 123 4567':'0801 234 5678'}
+ syncPlaceholder()
+ select.onchange=()=>{connectState.countryCode=select.value;syncPlaceholder()}
+
+ row.append(select,input)
+
+ const submit=document.createElement('button')
+ submit.type='submit'
+ submit.className='comicAction'
+ submit.textContent='Send login code'
+
+ form.append(label,row,submit)
+
+ const actions=document.createElement('div')
+ actions.className='connectActions'
+ actions.append(
+  button('Back to notice',openConnectDisclosure),
+  button('Use order file',()=>{$('modal').close();help()})
+ )
+
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const rawPhone=input.value.trim()
+  const countryCode=select.value
+  connectState.countryCode=countryCode
+  connectState.phone=rawPhone
+  if(!rawPhone||rawPhone.replace(/\D/g,'').length<9){
+   openPhoneStep('Enter a valid Chowdeck phone number.',true)
+   return
+  }
+  stopJob()
+  const task=job=new AbortController()
+  submit.disabled=true
+  input.disabled=true
+  select.disabled=true
+  submit.textContent='Sending code…'
+  try{
+   const res=await apiPost('auth/request-otp',{phone:rawPhone,countryCode,consentAcknowledged:true},task.signal)
+   if(job!==task)return
+   connectState.maskedPhone=res.maskedPhone||rawPhone
+   startResendCooldown()
+   openOtpStep()
+  }catch(err){
+   if(job!==task||task.signal.aborted)return
+   openPhoneStep(err.message||'Could not send a login code. Please try again.',true)
+  }finally{
+   if(job===task)job=null
+  }
+ }
+
+ details.append(intro,form,actions)
+ $('modal').scrollTop=0
+ input.focus({preventScroll:true})
+}
+function startResendCooldown(seconds=30){
+ clearResendTimer()
+ connectState.resendLeft=seconds
+ connectState.resendTimer=setInterval(()=>{
+  connectState.resendLeft=Math.max(0,connectState.resendLeft-1)
+  const btn=$('resendOtpBtn')
+  if(btn){
+   btn.disabled=connectState.resendLeft>0
+   btn.textContent=connectState.resendLeft>0?'Resend code ('+connectState.resendLeft+'s)':'Resend code'
+  }
+  if(connectState.resendLeft<=0)clearResendTimer()
+ },1000)
+}
+function openOtpStep(note='',isError=false){
+ if(!connectState.consent||!connectState.phone){openConnectDisclosure();return}
+ stopJob()
+ modal('Enter your login code',[])
+ const details=$('details')
+ const statusSlot=document.createElement('div')
+ if(note)statusSlot.append(noticeEl(note,isError))
+
+ const intro=text('Enter the one-time code Chowdeck sent to '+connectState.maskedPhone+'.')
+ const form=document.createElement('form')
+ form.className='connectForm'
+ form.noValidate=true
+
+ const label=text('Login code','label')
+ label.className='fieldLabel'
+ label.htmlFor='connectOtp'
+
+ const input=document.createElement('input')
+ input.id='connectOtp'
+ input.className='comicInput otpInput'
+ input.type='text'
+ input.inputMode='numeric'
+ input.autocomplete='one-time-code'
+ input.maxLength=8
+ input.placeholder='••••'
+
+ const submit=document.createElement('button')
+ submit.type='submit'
+ submit.className='comicAction'
+ submit.textContent='Verify & generate recap'
+
+ form.append(label,input,submit)
+
+ const actions=document.createElement('div')
+ actions.className='connectActions'
+
+ const resendBtn=button(connectState.resendLeft>0?'Resend code ('+connectState.resendLeft+'s)':'Resend code',async()=>{
+  if(connectState.resendLeft>0)return
+  stopJob()
+  const task=job=new AbortController()
+  resendBtn.disabled=true
+  resendBtn.textContent='Resending…'
+  try{
+   await apiPost('auth/resend-otp',{phone:connectState.phone,countryCode:connectState.countryCode,consentAcknowledged:true},task.signal)
+   if(job!==task)return
+   startResendCooldown(30)
+   statusSlot.replaceChildren(noticeEl('A new login code was sent to '+connectState.maskedPhone+'.',false))
+   resendBtn.textContent='Resend code (30s)'
+  }catch(err){
+   if(job!==task||task.signal.aborted)return
+   resendBtn.disabled=false
+   resendBtn.textContent='Resend code'
+   statusSlot.replaceChildren(noticeEl(err.message||'Could not resend code. Please try again.',true))
+  }finally{
+   if(job===task)job=null
+  }
+ })
+ resendBtn.id='resendOtpBtn'
+ resendBtn.disabled=connectState.resendLeft>0
+
+ const changeBtn=button('Change number',()=>openPhoneStep())
+ const fileBtn=button('Use order file',()=>{$('modal').close();help()})
+ actions.append(resendBtn,changeBtn,fileBtn)
+
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const code=input.value.trim().replace(/[\s-]/g,'')
+  if(!/^\d{4,8}$/.test(code)){
+   statusSlot.replaceChildren(noticeEl('Enter the 4-digit login code sent by Chowdeck.',true))
+   input.focus()
+   return
+  }
+  stopJob()
+  const task=job=new AbortController()
+  submit.disabled=true
+  input.disabled=true
+  resendBtn.disabled=true
+  changeBtn.disabled=true
+  submit.textContent='Reading your 2026 orders…'
+  statusSlot.replaceChildren(noticeEl('Verifying your code and tallying completed 2026 orders. Your temporary session is discarded immediately after.',false))
+  const cancelBtn=button('Cancel',()=>{
+   stopJob()
+   openOtpStep('Cancelled. Nothing was saved.',false)
+  })
+  actions.replaceChildren(cancelBtn)
+  try{
+   const res=await apiPost('recap',{
+    phone:connectState.phone,
+    countryCode:connectState.countryCode,
+    otp:code,
+    consentAcknowledged:true
+   },task.signal)
+   if(job!==task)return
+   input.value=''
+   resetConnect()
+   const verified=checkedYear(res.summary)
+   if(!verified.orders){
+    modal('A quiet year',[
+     'We checked your Chowdeck history and immediately discarded your temporary session.',
+     'No completed orders were found for 2026 on this account.'
+    ])
+    const qActions=document.createElement('div')
+    qActions.className='connectActions'
+    qActions.append(
+     button('Try another account',openConnectDisclosure),
+     button('Use order file',()=>{$('modal').close();help()}),
+     button('No, read sample',()=>{$('modal').close();$('next').click();$('headline').focus()})
+    )
+    $('details').append(qActions)
+    $('modal').scrollTop=0
+    return
+   }
+   begin(verified,true,'Your 2026 recap')
+   $('headline').focus({preventScroll:true})
+  }catch(err){
+   if(job!==task||task.signal.aborted)return
+   openOtpStep(err.message||'Could not generate your recap. Check the code and try again.',true)
+  }finally{
+   if(job===task)job=null
+  }
+ }
+
+ details.append(statusSlot,intro,form,actions)
+ $('modal').scrollTop=0
+ input.focus({preventScroll:true})
 }
 function link(label,url){
  const a=document.createElement('a')
@@ -290,27 +604,16 @@ async function readYear(file){
  }
 }
 $('source').onclick=()=>{
- modal('View source code',['An independent Allworld comic. The sample issues use fictional totals. Order files are read in this tab. We don’t send or store your orders. Only share a card if you want others to see its numbers.','We count successful, completed and delivered orders by Lagos time. Late orders fall between 10 pm and 5 am. Spots are grouped by vendor name.'])
+ modal('View source code',['An independent Allworld comic. The sample issues use fictional totals. When you connect your Chowdeck account, the Worker uses your one-time code to read completed 2026 orders in memory, returns only summary counts, and immediately discards your phone number, code, token, and order rows. Order files stay in this tab. Nothing is stored or logged. Only share a card if you want others to see its numbers.','We count successful, completed and delivered orders by Lagos time. Late orders fall between 10 pm and 5 am. Spots are grouped by vendor name.'])
  $('details').prepend(link('View the project on GitHub','https://github.com/kromate/chowdeck-wrapped'))
  for(const [file,src] of window.readerSource){
    const d=document.createElement('details'),label=document.createElement('summary'),pre=document.createElement('pre')
    label.textContent=file;pre.tabIndex=0;pre.textContent=src;d.append(label,pre);$('details').append(d)
  }
 }
-$('modal').addEventListener('close',()=>{if(!$('modal').open){stopJob();$('details').replaceChildren()}})
-$('close').onclick=()=>{stopJob();$('modal').close()}
-$('connectAccount').onclick=()=>{
- modal('Connect your Chowdeck account',[
-  'Account connection is currently unavailable.',
-  'A Chowdeck login code can give access to your full account. Enter it only on Chowdeck.',
-  'You can still make your recap with an order file. Allworld reads the file in this tab without uploading or saving it.'
- ])
- $('details').append(
-  button('Use order file',()=>{$('modal').close();help()},true),
-  button('No, read sample',()=>{$('modal').close();$('next').click();$('headline').focus()})
- )
- $('modal').scrollTop=0
-}
+$('modal').addEventListener('close',()=>{if(!$('modal').open){stopJob();resetConnect();$('details').replaceChildren()}})
+$('close').onclick=()=>{stopJob();resetConnect();$('modal').close()}
+$('connectAccount').onclick=openConnectDisclosure
 $('mine').onclick=help
 $('expand').hidden=!document.fullscreenEnabled
 $('expand').onclick=async()=>{
@@ -340,7 +643,7 @@ $('stage').onpointerup=e=>{
  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)next();else previous()}
 }
 $('stage').onpointercancel=()=>{touch=null}
-window.addEventListener('pagehide',()=>{stopJob();clearTimeout(wait);cleared=true;$('modal').close();cover(false)})
+window.addEventListener('pagehide',()=>{stopJob();resetConnect();clearTimeout(wait);cleared=true;$('modal').close();cover(false)})
 new ResizeObserver(fit).observe($('content'))
 function init(){
  people.forEach((name,i)=>{

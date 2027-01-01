@@ -3,7 +3,10 @@
 !/LICENSE
 !/README.md
 !/build.mjs
+!/chowdeck.mjs
 !/recap.mjs
+!/worker.mjs
+!/test.mjs
 !/kitchen.mjs
 !/site/
 !/site/index.html
