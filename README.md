@@ -4,7 +4,7 @@ An independent, open-source comic by Allworld. This is not an official Chowdeck 
 
 ## Try it
 
-Use **Read sample** to explore four fictional issues. **Get my recap** accepts one CSV, tab-separated or JSON history file. Read the [Chowdeck support instructions](https://help.chowdeck.com/en/articles/11895163-how-to-view-your-order-history-and-receipts) to ask for a history summary. Its format is not guaranteed. [Example CSV](site/example.csv) is fictional.
+Use **Read sample** to explore four fictional issues. **Use order file** accepts one CSV, tab-separated or JSON history file. Read the [Chowdeck support instructions](https://help.chowdeck.com/en/articles/11895163-how-to-view-your-order-history-and-receipts) to ask for a history summary. Its format is not guaranteed. [Example CSV](site/example.csv) is fictional.
 
 Use one row per order with unique order_id, created_at, vendor_name and status. For JSON use an array or an object with an orders array. Use ISO dates with a time, such as 2026-04-21 19:30. Times without a zone are interpreted in Lagos. Files must be UTF-8 and at most 5 MiB. Results reflect the file only. The reader cannot verify a complete year or the file owner.
 
@@ -12,17 +12,19 @@ Successful, completed and delivered orders count. Repeated IDs, ambiguous column
 
 ## Share an issue
 
-On the final panel, **Share stats** opens a preview of a PNG generated in your browser. It contains the edition label, illustration, comic title, completed orders, different spots, weekend and late counts. Choose Share image or Save image to export. This never includes vendor names, order IDs, login details or a private recap link.
+On the final panel, **Share stats** opens your device’s share sheet when it supports file sharing. You choose the destination and confirm. Otherwise you can preview and save the image. The card contains the edition label, illustration, comic title, completed orders, different spots, weekend and late counts. It excludes vendor names, order IDs and private links. The optional Allworld invitation on the final panel opens the social app without your data.
 
-## Connection test
+## History integration
 
-The optional production-only connection uses [Chowdeck authorization](https://chowdeck-api.readme.io/docs/mcp-authentication) with PKCE and orders:read. Only enter a verification code on Chowdeck. The browser uses the published authorization and token endpoints. No GoalMatic account or customer-login proxy is involved.
+The public comic does not require an Allworld or GoalMatic account. It has no phone form, sign-in redirect or account test. Chowdeck’s [documented order tools](https://chowdeck-api.readme.io/docs/mcp-tools) need known order IDs. The comic cannot currently fetch a customer's history automatically.
 
-**A successful connection does not mean automatic history is available.** The [documented tools](https://chowdeck-api.readme.io/docs/mcp-tools) require an existing order ID for status and timeline. After consent, the client initializes MCP and checks tools/list. It does not guess order IDs or generate orders. A compatibility branch accepts a read-only list_orders tool only if the service advertises a matching page and per_page schema. That branch is experimental and has no confirmed live provider support. It requires consistent totals and complete pages. When unavailable, use an order file. No results silently switch to examples.
+[recap.mjs](recap.mjs) is a server library for a provider-authorized, read-only history source. It is not a public endpoint. A trusted caller must obtain user consent and supply a request-scoped reader with `readPage({page, perPage, signal})` and `release()`. Never accept a customer session, login code or arbitrary API address from the browser. A provider connection is not included.
+
+The adapter contract uses pages of 100 completed orders with `data` rows (id, created_at, vendor_name, status) and `meta` (current_page, total, total_pages). Map a verified provider response to that contract before use. It checks totals, page lengths, duplicate IDs and dates. It refuses incomplete results, limits the history to 5,000 orders and requests cancellation after 30 seconds. No automatic retries. The caller must honor cancellation, release its handles and disable request body and header logging. The response contains summary numbers and month names only. Test data is synthetic. Provider schema, access and retention policies require separate verification before enabling this route.
 
 ## Privacy
 
-The file parser is local. Do not post phone numbers, codes, order files, access tokens or screenshots of your account in issues. A sign-in stores a random verifier, state and start time in this tab's session storage until return, restart or tab closure. The callback uses a one-time authorization code in the URL, which the page removes before loading other assets. The hosting provider handles that initial HTTP request. Tokens stay in memory in this tab, are never saved by the app and are never refreshed. Any provider-side permissions are managed by Chowdeck.
+The file parser runs locally. Do not post phone numbers, codes, order files, access tokens or screenshots of your account in issues. The app does not save results to a profile. Sharing a card or saving a copy is your choice.
 
 The reader uses no database, analytics SDK or third-party scripts. A legacy loopback reader can hand off a validated numeric summary through a one-use browser channel when it opens the private view. No sign-in code for that separate reader is included. Clear the comic, leave the page or let a private story go idle for five minutes to reset its display.
 
@@ -34,9 +36,9 @@ Use Node 22 or later. There are no package dependencies.
 node build.mjs
 ```
 
-Open dist/chowdeck/index.html or serve dist with a static file server. The default edition includes an original SVG pot. The hosted edition uses separately supplied art, mark and fonts. Those presentation assets are excluded from this repository. The calculation, import and connection logic is shared. Pass an empty output path that does not yet exist and an optional authorized skin directory as the two build arguments. Existing output is never overwritten.
+Open dist/chowdeck/index.html or serve dist with a static file server. The default edition includes an original SVG pot. The hosted edition uses separately supplied art, mark and fonts. Those presentation assets are excluded from this repository. The browser and server use the same calculation and validation code. Pass an empty output path that does not yet exist and an optional authorized skin directory as the two build arguments. Existing output is never overwritten.
 
-For an independent OAuth deployment, configure your own HTTPS callback, client metadata document and production origin consistently in site/client.json and site/connect.js. Serve the JSON document without redirects. Honor the headers in site/_headers, disable edge injection, and exclude callback parameters from request logs. Never embed a client secret. The connection test is disabled for local copies.
+Serve the site with the security headers in site/_headers. The static viewer has no API connections.
 
 ## License
 

@@ -77,3 +77,7 @@ function makePanels(s) {
 
 
 const samples=[{"year":2026,"orders":78,"months":[6,5,6,7,5,7,13,7,6,6,4,6],"afterDark":10,"weekend":20,"vendors":43,"repeats":6,"busiest":13,"peak":["July"]},{"year":2026,"orders":64,"months":[4,6,3,5,6,4,5,12,4,6,4,5],"afterDark":8,"weekend":48,"vendors":12,"repeats":22,"busiest":12,"peak":["August"]},{"year":2026,"orders":125,"months":[6,7,11,8,12,9,12,15,10,10,7,18],"afterDark":75,"weekend":36,"vendors":14,"repeats":32,"busiest":18,"peak":["December"]},{"year":2026,"orders":187,"months":[8,11,16,12,19,13,18,23,15,14,11,27],"afterDark":38,"weekend":59,"vendors":14,"repeats":47,"busiest":27,"peak":["December"]}]
+
+
+// Reuse the same validation in the server-side reader.
+if (typeof module !== 'undefined') module.exports = {monthNames, checkedYear}

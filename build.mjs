@@ -7,7 +7,7 @@ const root = dirname(fileURLToPath(import.meta.url))
 const source = join(root,'site')
 const out = resolve(process.argv[2] || 'dist')
 const skin = process.argv[3] && resolve(process.argv[3])
-const files = ['index.html','reader.js','model.js','comic.css','history.js','connect.js','client.json','example.csv']
+const files = ['index.html','reader.js','model.js','comic.css','history.js','return.js','example.csv']
 const content = Object.fromEntries(files.map(name=>[name,read(join(source,name),'utf8')]))
 const controls = ['_headers','robots.txt']
 const extra = Object.fromEntries(controls.map(name=>[name,read(join(source,name),'utf8')]))

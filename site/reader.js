@@ -1,4 +1,4 @@
-// Allworld Comics. Only the optional connection check talks to Chowdeck.
+// Allworld Comics. No sign-in or background history requests.
 (()=>{
 'use strict'
 const $=id=>document.getElementById(id)
@@ -70,8 +70,8 @@ function meter(s){
  })
  $('numbers').replaceChildren(dl,bars)
 }
-function sharePreview(){
- if(step!==6||!year)return
+let shareCard=null
+function prepareCard(){
  const info=year,title=panels[5].heading,paper=colors[panels[5].sheet]
  const canvas=document.createElement('canvas')
  canvas.width=1080;canvas.height=1350;canvas.className='shareCard'
@@ -102,43 +102,58 @@ function sharePreview(){
   type(label,x,y+149,36,ink,438,body)
  })
  box(0,1211,1080,139,ink)
- type('ALLWORLD COMICS',56,1279,52,paper[0])
+ type('MADE BY ALLWORLD',56,1279,52,paper[0])
  type('joinallworld.com/chowdeck',555,1278,33,paper[1],465,body)
  type('Independent recap. Not an official Chowdeck year in review.',56,1322,26,paper[0],960,body)
- modal('Share my stats',[])
- const status=text('Only this card will be shared.');status.role='status'
+ const card={canvas,file:null,ready:false}
+ shareCard=card
+ const complete=blob=>{
+  if(shareCard!==card||year!==info)return
+  card.ready=true
+  if(blob)card.file=new File([blob],personal?'my-2026.png':'sample-2026.png',{type:'image/png'})
+  if(canvas.isConnected&&$('modal').open)enableSave(card)
+ }
+ try{canvas.toBlob(complete,'image/png')}catch{complete(null)}
+}
+function enableSave(card){
+ const save=$('saveCard')
+ if(!save||!card.ready)return
+ if(!card.file){
+  save.hidden=true
+  $('saveStatus').textContent='Take a screenshot to keep this card.'
+  return
+ }
+ save.disabled=false
+ save.onclick=()=>{
+  const a=document.createElement('a')
+  a.download=card.file.name;a.href=URL.createObjectURL(card.file)
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+}
+async function sharePreview(){
+ const card=shareCard
+ if(!card||step!==6||!year)return
+ try{
+  if(card.file&&navigator.canShare?.({files:[card.file]})){
+   await navigator.share({files:[card.file]})
+   return
+  }
+ }catch(error){if(error.name==='AbortError'||card!==shareCard)return}
+ modal('Save my card',[])
+ const status=text('Save this image to post or send to friends.')
+ status.id='saveStatus';status.role='status'
  const actions=document.createElement('div');actions.className='shareActions'
  const save=button('Save image',()=>{},true)
- save.disabled=true
+ save.id='saveCard';save.disabled=true
  const again=button('Read again',()=>{$('modal').close();show(0);$('next').focus()})
  actions.append(save,again)
- $('details').append(canvas,status,actions)
+ $('details').append(card.canvas,status,actions)
  $('modal').scrollTop=0
- const unavailable=()=>{status.textContent='Image export is unavailable here. You can take a screenshot of the card.';save.hidden=true}
- try{
-  canvas.toBlob(blob=>{
-   if(!$('modal').open||!canvas.isConnected||info!==year)return
-   if(!blob){unavailable();return}
-   const file=new File([blob],personal?'my-2026.png':'sample-2026.png',{type:'image/png'})
-   function download(){
-    const a=document.createElement('a')
-    a.download=file.name;a.href=URL.createObjectURL(file)
-    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
-   }
-   save.disabled=false
-   save.onclick=download
-   if(navigator.canShare?.({files:[file]})){
-    save.textContent='Share image'
-    save.onclick=async()=>{
-     try{await navigator.share({files:[file]})}
-     catch(e){if(e.name!=='AbortError'){status.textContent='Sharing is unavailable. You can save the card instead.';save.textContent='Save image';save.onclick=download}}
-    }
-   }
-  },'image/png')
- }catch{unavailable()}
+ enableSave(card)
 }
 function actionLabel(title){$('next').querySelector('span').textContent=title}
 function drop(){
+  shareCard=null
   clearTimeout(idle)
   personal=false;year=null;panels=[];step=-1
   if($('details').querySelector('.shareCard'))$('details').replaceChildren()
@@ -186,6 +201,8 @@ function show(n){
  if(stats)meter(year)
  actionLabel(stats?'Share stats':n===5?'See my stats':'Next panel')
  picture(p.sheet,p.panel)
+ shareCard=null
+ if(stats)prepareCard()
  scrollTo(0,0)
 }
 function begin(candidate,privateMode,label="Private issue"){
@@ -221,7 +238,7 @@ function text(value,tag='p'){
  const el=document.createElement(tag);el.textContent=value;return el
 }
 function help(note){
- modal('My 2026 recap',[])
+ modal('Open my history',[])
  const details=$('details')
  if(typeof note==='string'){
   const notice=text(note)
@@ -242,65 +259,38 @@ function help(note){
   link('Read Chowdeck’s instructions','https://help.chowdeck.com/en/articles/11895163-how-to-view-your-order-history-and-receipts'),
   text('Use CSV, TSV or JSON up to 5 MB. Use one row per order with a date like 2026-04-21 19:30. Times without a time zone use Lagos time.'),
   link('View a fictional CSV example','example.csv'))
- details.append(text('Turn one order file into a comic. Your file stays on this device. Only the orders in the file count.'),label,how)
- if(account.supported){
-  const section=document.createElement('section')
-  section.className='check'
-  section.append(text('Connect Chowdeck','h3'),
-   text('Test what your account can share. Chowdeck currently documents single orders only, so signing in may not produce a recap.'),
-   button('Check account access',consent))
-  details.append(section)
- }
- details.append(link('View source on GitHub','https://github.com/kromate/chowdeck-wrapped'))
+ details.append(text('Choose a 2026 order file. It stays on this device.'),label,how)
  $('modal').scrollTop=0
  $('close').focus({preventScroll:true})
-}
-function consent(){
- modal('Connect Chowdeck',[
-  'You’ll sign in on Chowdeck and decide whether to allow read access to orders. Only enter a code on Chowdeck.',
-  'This is a connection test. If your account offers compatible order history, this tab will calculate your year. If only order tracking is available, you’ll need a history file.',
-  'This tab discards the connection after the check. It never asks to place orders. Your grant may remain on Chowdeck.'
- ])
- const go=button('Continue to Chowdeck',async()=>{
-  go.disabled=true
-  try{await account.connect()}catch{help('Couldn’t open sign-in here. Open this page in your usual browser.')}
- },true)
- $('details').append(go,button('Back',()=>help()))
- $('modal').scrollTop=0;go.focus()
 }
 async function readYear(file){
  stopJob()
  const task=job=new AbortController()
  const limit=setTimeout(()=>task.abort(),60000)
- const status=text(file?'Counting your orders…':'Checking your connection…')
+ const status=text('Counting your orders…')
  status.role='status'
  modal('One moment',[])
  $('details').append(status,button('Cancel',()=>{$('modal').close();stopJob()}))
  try{
-  const result=file?await orderSummary.fromFile(file):await account.finish(task.signal,msg=>{status.textContent=msg})
+  const result=await orderSummary.fromFile(file)
   if(job!==task)return
   if(task.signal.aborted)throw Error('timeout')
   if(!result.orders){help('No completed 2026 orders appeared in this history. Check the dates and order status.');return}
-  begin(result,true,file?'From your file':'Connected issue')
+  begin(result,true,'From your file')
   $('headline').focus({preventScroll:true})
  }catch(error){
   if(job!==task)return
   const reason={
-   unavailable:'Chowdeck connected. This account didn’t offer a compatible order list. No individual orders were opened.',
-   expired:'This sign-in link is invalid or has expired. Start a new connection here.',
-   declined:'Sign-in was cancelled or declined. No history was read.',
-   incomplete:'The order list was incomplete. No comic was created.',
    format:'Check for missing columns, repeated order IDs, invalid times or unknown statuses. See the example below.'
   }[error.message]
-  help(reason || (file?'This file couldn’t be read. Try a UTF-8 CSV or JSON file.':'The connection didn’t complete. No results were saved.'))
+  help(reason || 'This file couldn’t be read. Try a UTF-8 CSV or JSON file.')
  }finally{
   clearTimeout(limit)
-  if(!file)account.forget()
   if(job===task)job=null
  }
 }
 $('source').onclick=()=>{
- modal('View source code',['An independent Allworld comic. The sample issues use fictional totals. Order files are read in this tab. Account checks use Chowdeck’s own consent screen. We never ask for an OTP or store your orders.','We count successful, completed and delivered orders by Lagos time. Late orders fall between 10 pm and 5 am. Spots are grouped by vendor name.'])
+ modal('View source code',['An independent Allworld comic. The sample issues use fictional totals. Order files are read in this tab. We don’t send or store your orders. Only share a card if you want others to see its numbers.','We count successful, completed and delivered orders by Lagos time. Late orders fall between 10 pm and 5 am. Spots are grouped by vendor name.'])
  $('details').prepend(link('View the project on GitHub','https://github.com/kromate/chowdeck-wrapped'))
  for(const [file,src] of window.readerSource){
    const d=document.createElement('details'),label=document.createElement('summary'),pre=document.createElement('pre')
@@ -354,7 +344,6 @@ function init(){
  }
  ready=true;cover(false)
  document.documentElement.dataset.ready='yes'
- if(account.returning){void readYear();return}
  if(location.hash==='#private'){
    if(!window.opener){help();return}
    $('mode').textContent='Private issue'
@@ -370,7 +359,7 @@ Promise.all([...sheets.map(s=>s.decode()),document.fonts.ready]).then(()=>{init(
 // The sender is the one local window that opened this viewer. No data in any URL.
 let attached=false,wait
 window.addEventListener('message',e=>{
- if(!ready||cleared||attached||account.returning||personal||job||location.hash!=='#private'||!window.opener||e.source!==window.opener||
+ if(!ready||cleared||attached||personal||job||location.hash!=='#private'||!window.opener||e.source!==window.opener||
     !/^http:\/\/127\.0\.0\.1:\d+$/.test(e.origin)||e.data!=='comic:connect:2026'||e.ports.length!==1)return
  const port=e.ports[0]
  attached=true

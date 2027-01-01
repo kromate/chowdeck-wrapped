@@ -1,5 +1,5 @@
 // This file never sends requests. Only counts and month names leave the parser.
-const orderSummary = (() => {
+const orderSummary = (({monthNames,checkedYear}) => {
   const invalid = () => { throw new Error('format') }
   function csv(text) {
     const rows = []
@@ -97,4 +97,6 @@ const orderSummary = (() => {
     return fromRows(Array.isArray(json) ? json : json?.orders ?? json?.data)
   }
   return {fromRows, fromFile}
-})()
+})(typeof module === 'undefined' ? {monthNames,checkedYear} : require('./model.js'))
+
+if (typeof module !== 'undefined') module.exports = orderSummary

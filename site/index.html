@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="theme-color" content="#fff6dc">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.chowdeck.com/oauth/token https://api.chowdeck.com/mcp; object-src 'none'">
-<script src="connect.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'">
+<script src="return.js"></script>
 <title>My year on Chowdeck · Allworld Comics</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="display.woff2" type="font/woff2" crossorigin>
@@ -49,11 +49,14 @@
    <div id="controls">
      <button id="back" aria-label="Previous panel" hidden><svg aria-hidden="true"><use href="#arrow"/></svg></button>
      <button id="next"><span>Read sample</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-     <button id="mine" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#lock"/></svg><span>Get my recap</span></button>
+     <button id="mine" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#lock"/></svg><span>Use order file</span></button>
      <button id="stats" hidden>My stats</button>
    </div>
  </div>
- <footer>Allworld Comics · Not an official Chowdeck year in review.</footer>
+ <footer>
+   <a id="allworld" href="https://app.joinallworld.com/" target="_blank" rel="noopener noreferrer"><img src="mark.svg" width="26" height="26" alt=""><span>Made by Allworld</span>Meet people near you<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <span class="credit">Allworld Comics · </span>Not an official Chowdeck year in review.
+ </footer>
 </section>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">
