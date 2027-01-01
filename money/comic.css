@@ -156,11 +156,66 @@ progress{width:100%;accent-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #sound[aria-pressed=true]{background:var(--pop)}
-#summary blockquote{margin:0;padding:.6em 1em;width:fit-content;background:var(--pop);border:2px solid;box-shadow:3px 3px var(--ink);font:bold italic clamp(17px,3.7cqw,24px)/1.25 Georgia,serif;transform:rotate(-1.3deg)}
+.extras{display:flex;flex-wrap:wrap;column-gap:1.5em;align-items:center;margin-top:-10px}
+.extras button{font-size:clamp(13px,3.3cqw,16px);padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;gap:6px}
+#types svg{width:17px}
+#modal:has(.cast){background:#fff7df;--accent:#0b5948;width:min(1550px,96vw);max-height:94dvh;padding:clamp(14px,2.4vw,38px)}
+#modal:has(.cast) #dialogHead{position:sticky;top:calc(-1 * clamp(14px,2.4vw,38px));z-index:1;background:inherit;padding-block:12px;border-bottom:3px solid}
+#modal:has(.cast) #close{background:#ffce34;border:2px solid}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,226px),1fr));gap:24px 20px;padding:4px 4px 10px}
+.issue-cover{display:block;text-align:left;padding:0;line-height:1;min-width:0}
+#details .issue-cover canvas{display:block;width:100%;height:auto;max-height:none;border:2px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.issue-cover:hover canvas,.issue-cover:focus-visible canvas{box-shadow:5px 5px var(--accent)}
+.issue-cover span{display:block;margin-top:13px;font-size:16px;line-height:1.17}
+#details figure{text-align:center;line-height:0}
+#details figure canvas{height:auto;width:min(100%,38.4dvh)}
+#details .row label{min-height:44px;display:flex;align-items:center;gap:9px}
+#details .row input{margin:0}
+.metrics,.week-strip{display:grid;align-items:end;text-align:center;font-variant-numeric:tabular-nums}
+.metrics{grid-template-columns:repeat(4,1fr);border-block:2px solid var(--ink);padding:9px 0}
+.metrics>div+div{border-left:1px dashed #14141280}
+.metrics strong{display:block;font:800 clamp(23px,6cqw,40px)/1 Press,sans-serif;color:var(--accent);text-transform:uppercase}
+.metrics span{display:block;font-size:clamp(11px,2.7cqw,16px);font-weight:700;margin-top:3px}
+.rhythm-head{display:flex;justify-content:space-between;align-items:center;font-size:clamp(13px,3cqw,17px);gap:6px}
+.rhythm-head button{font-size:clamp(13px,2.85cqw,16px);padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+.week-strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:2%;font-size:clamp(12px,3cqw,16px)}
+.week-strip span{display:grid;grid-template-rows:auto clamp(26px,4.5svh,55px) auto;gap:2px}
+.week-strip i{display:block;width:72%;margin:auto auto 0;background:var(--accent);border:1.5px solid var(--ink);min-height:2px}
+.week-strip .peak i{background:var(--pop);box-shadow:2px 1px var(--ink)}
+.week-strip strong{font-size:1em}
+.week-strip b{font-size:.94em}
+#book[data-page=final] #page{padding-bottom:calc(15px + var(--bottom))}
+#book[data-page=final] #reader{gap:clamp(7px,1.25svh,19px)}
+#book[data-page=final] #meet{margin-top:1px}
+@media(max-width:820px),(max-aspect-ratio:9/10){
+ #book[data-page=final] #scene{min-height:clamp(225px,68vw,43svh)}
+ #book[data-page=final] #page{padding-top:27px}
+ #book[data-page=final] .exit{justify-content:space-between;gap:3px}
+ #book[data-page=final] .exit button{font-size:13px}
+ #book[data-page=final] .metrics span{font-size:clamp(10px,2.75vw,15px)}
+ #book[data-page=final] #headline{font-size:min(13cqw,6.2svh)}
+ #book[data-page=final] #reader{gap:9px}
+ #book[data-page=final] #moves{margin-top:4px}
+ .extras{margin-top:-5px;column-gap:14px}
+}
+@media(max-width:565px){
+ .cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding-inline:0 4px}
+ .issue-cover span{font-size:13px;line-height:1.32}
+ .issue-cover{align-self:start}
+ #modal:has(.cast) #heading{font-size:clamp(26px,7.6vw,36px)}
+ #modal:has(.cast) #details{font-size:14px}
+ #details .week-strip{font-size:12px}
+}
+@media(max-width:370px){.metrics{align-items:start}.metrics span{padding:0 3px}.rhythm-head,.rhythm-head button{font-size:12px}}
+@media(orientation:landscape) and (max-height:560px){#book[data-page=final] #page{padding-top:78px}}
 #private, .private summary{font-size:14px;text-decoration:underline;cursor:pointer;font-weight:750;padding:0;line-height:44px;text-underline-offset:4px}
 .private summary:focus-visible{outline:3px solid var(--accent)}
-#examples{font-size:clamp(13px,3.3cqw,16px);justify-self:start;margin-top:-15px;padding:0;gap:8px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-#examples svg{width:17px}
+.extras #examples{font-weight:650}
+.calendar summary,.calendar>p{padding:12px 0;border-top:1px solid var(--ink)}
+.calendar summary{cursor:pointer;font-weight:750;min-height:46px}
+.calendar summary:focus-visible{outline:3px solid var(--accent)}
+.calendar dl{margin-bottom:15px;font-size:15px}
+.calendar>p{font-size:14px}
 .files>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;border-top:1px dashed}
 #details .files a{display:grid;align-items:center;min-width:44px;min-height:46px;text-align:center}
 @media(max-width:410px){

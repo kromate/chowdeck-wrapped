@@ -38,6 +38,9 @@
 !/money/boot.js
 !/money/build.mjs
 !/money/card.js
+!/money/cast.js
+!/money/artwork/spotlight.webp
+!/money/artwork/encore.webp
 !/money/comic.css
 !/money/csv.js
 !/money/entry.mjs

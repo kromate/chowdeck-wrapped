@@ -2,7 +2,9 @@
 
 [Open Money in Motion](https://joinallworld.com/money/) · An Allworld Comics app
 
-Choose one bank statement, pick a calendar year and open **Check private totals** to compare the figures with your bank's statement. Play seven panels, skip to your money type or save a cover. **Play a sample** uses fictional data. **Another sample** on the final page cycles through three stories.
+[Browse all 26 illustrated money types](https://joinallworld.com/money/#types) without a statement. [The gallery](cast.js) runs fictional 2026 histories through the same rules as the reader. Pick a card to see the ending, replay the seven scenes or save a sample PNG.
+
+For your own recap, choose one bank statement, pick a calendar year and open **Check private totals** to compare the figures with your statement. The last panel shows your active days, longest run, busiest month and transactions by weekday. Open **Day & month details** to see the counts for each listed date. **Share my type** previews a 1080 × 1350 image. Each title has a distinct lead illustration. Two alternate covers remix scenes from the comic. The app requests the same set of illustration sheets for every reader. On a poor connection it can fall back to available art.
 
 ## What happens to your file
 

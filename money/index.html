@@ -56,7 +56,10 @@
 <input type="file" id="file" hidden accept=".pdf,.csv,.tsv,.xlsx">
 <div id="formats">Naira accounts · PDF, CSV or XLSX · Up to 15 MB</div>
 <div id="privacy"><svg aria-hidden="true"><use href="#lock"/></svg><span>Your file stays on this device.</span> <button id="how" aria-haspopup="dialog">How it works</button></div>
-<button id="examples" aria-haspopup="dialog">Download practice statements <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="extras">
+<button id="types" disabled aria-haspopup="dialog">See all 26 money types <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<button id="examples" aria-haspopup="dialog">Download practice statements</button>
+</div>
 <noscript>Enable JavaScript to read a statement on this device.</noscript>
 <div id="boot" role="status">Opening the comic…</div>
 </div>
@@ -72,7 +75,7 @@
 <div class="actions" id="moves">
 <button id="back" aria-label="Previous scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
 <button id="next" class="primary"><span>Next</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-<button id="skip">My stats</button>
+<button id="skip">My type</button>
 </div>
 <a id="meet" href="https://app.joinallworld.com/" target="_blank" rel="noopener noreferrer" hidden><img src="artwork/mark.svg" width="29" height="29" alt=""><span>Meet your people on Allworld</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <div class="exit"><button id="private" hidden aria-haspopup="dialog">Private totals</button><button id="clear">Clear my recap</button><button id="other" hidden>Another sample</button></div>

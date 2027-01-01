@@ -4,6 +4,7 @@ import { readPdf, banks } from './pdf/read.js'
 import { readCsv } from './csv.js'
 import { readXlsx } from './xlsx.js'
 import { drawCard } from './card.js'
+import { titles, sampleCast, portraitFor } from './cast.js'
 import { soundtrack } from './sound.js'
 import { examples } from './examples.js'
 
@@ -103,7 +104,7 @@ function remind(){
   clearTimeout(expiry)
   if(!fictional && (year || modal.open)) expiry=setTimeout(()=>reset(),300000)
 }
-function paint(frame=0,edition='day',palette=0){
+function paint(frame=0,edition='day',palette=0,description=''){
   const img=art[edition] || art.day
   if(img)edition=img.dataset.edition
   const drawing=$('drawing')
@@ -115,7 +116,7 @@ function paint(frame=0,edition='day',palette=0){
     night:['skates above the city','catches golden lights','rides a scooter','climbs toward the moon','mixes music at a party','lifts a star under fireworks'],
     lagoon:['surfs on the lagoon','pulls up a net of coins','crosses the finish line','sails in a paper boat','dances at a carnival','waves from a parade float']
   }
-  drawing.setAttribute('aria-label','A golden wallet in a red cape '+variants[art[edition]?edition:'day'][frame]+'.')
+  drawing.setAttribute('aria-label',description||'A golden wallet in a red cape '+(variants[edition]??variants.day)[frame]+'.')
   const [paper,accent,pop]=palettes[palette]
   const root=document.documentElement.style
   root.setProperty('--paper',paper)
@@ -323,7 +324,7 @@ function play(){
   }
   animation=requestAnimationFrame(tick)
 }
-function start(s,sample,verification,practice=false){
+function start(s,sample,verification,practice=false,atEnd=false){
   dismiss(false)
   sound.pause(true)
   year=s
@@ -342,7 +343,7 @@ function start(s,sample,verification,practice=false){
   $('home').setAttribute('aria-label',sample?'Return to cover':'Clear my recap')
   $('clear').textContent=sample?'Back to cover':'Clear my recap'
   $('issue').textContent=(sample?'Sample · ':check.startsWith('Unverified')?'Unchecked · ':'My year · ')+s.year
-  show(0,!motion.matches)
+  show(atEnd?panels.length-1:0,!atEnd&&!motion.matches)
   $('headline').focus({preventScroll:true})
   remind()
 }
@@ -359,7 +360,133 @@ function playSample(){
   start(s,true,'Fictional example')
 }
 $('sample').onclick=playSample
-$('other').onclick=playSample
+const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+
+function weekStrip(s){
+  const chart=element('div',null,'week-strip')
+  chart.setAttribute('role','img')
+  const peak=Math.max(...s.weekdays)
+  const labels=[]
+  for(const i of [1,2,3,4,5,6,0]){
+    const value=s.weekdays[i]
+    const day=element('span')
+    const bar=element('i')
+    bar.style.height=100*value/peak+'%'
+    if(value===peak)day.className='peak'
+    const label=dayNames[i]+' · '+number(value)
+    labels.push(label)
+    day.title=label
+    day.append(element('strong',number(value)),bar,element('b',dayNames[i].slice(0,3)))
+    chart.append(day)
+  }
+  chart.setAttribute('aria-label','Transactions by weekday. '+labels.join(', '))
+  return chart
+}
+
+function activityDetails(s){
+  const peak=Math.max(...s.weekdays)
+  const days=dayNames.filter((_,i)=>s.weekdays[i]===peak)
+  const top=days.length===1?days[0]:days.length+' days tied'
+  const tally=(value,word)=>number(value)+' '+word+(value===1?'':'s')
+  const span=1+(Date.parse(s.last)-Date.parse(s.first))/86400000
+  const measures=table([
+    ['Active days',number(s.days)+' of '+number(span)],
+    ['Longest streak',tally(s.longest,'day')],
+    ['Most on one date',tally(s.dailyPeak,'transaction')],
+    ['Busiest day of the week',top+' · '+number(peak)+(days.length>1?' each':'')],
+    ['Weekend transactions',number(s.weekend)+' of '+number(s.count)],
+    ['Months with activity',number(s.active)+' of 12'],
+    ['Busiest month',s.peaks.length===1?s.peaks[0]:s.peaks.length+' tied']
+  ])
+  const months=element('div',null,'calendar')
+  for(const [i,m] of s.monthly.entries()){
+    const dates=s.calendar.filter(d=>Number(d.date.slice(5,7))===i+1)
+    const label=month(i)+' · '+tally(dates.length,'day')+' · '+tally(m.count,'move')
+    if(!dates.length){
+      months.append(element('p',month(i)+' · No entries'))
+      continue
+    }
+    const list=element('details')
+    list.append(element('summary',label),table(dates.map(({date,count})=>[
+      dayNames[new Date(date).getUTCDay()]+' '+formatDate(date),tally(count,'move')
+    ])))
+    months.append(list)
+  }
+  details('My days in motion',
+    element('p',(fictional||practiceFile?'Fictional sample · ':'')+range(s)+' '+s.year+' · '+tally(s.count,'transaction'),'note'),
+    'An active day has at least one transaction. The span runs from the first to the last date in these rows.',
+    measures,element('strong','Transactions by weekday'),weekStrip(s),
+    element('strong','Open a month to see each active day'),months,
+    element('p','Only the selected year and the rows in this file count. A zero means no entries were listed.','note'),
+    action('Back to my type',()=>dismiss(),'primary'))
+}
+
+function activitySummary(s){
+  const panel=element('section',null,'rhythm')
+  const metrics=element('div',null,'metrics')
+  const busiest=s.peaks.length===1?s.peaks[0].slice(0,3):s.peaks.length+' tied'
+  for(const [value,label] of [[number(s.count),'Transactions'],[number(s.days),'Active days'],[s.longest+(s.longest===1?' day':' days'),'Longest streak'],[busiest,'Top month']]){
+    const stat=element('div')
+    stat.append(element('strong',value),element('span',label))
+    metrics.append(stat)
+  }
+  const heading=element('div',null,'rhythm-head')
+  const more=action('Day & month details',()=>activityDetails(s))
+  more.setAttribute('aria-haspopup','dialog')
+  heading.append(element('b','Moves by weekday'),more)
+  panel.append(metrics,heading,weekStrip(s))
+  return panel
+}
+
+// The gallery uses fictional histories and the same renderer as the PNG export.
+async function openGallery(){
+  if(year&&!fictional)return
+  const intro=element('p','Pick a cover to explore the week, replay the story or save the image. All 26 examples use fictional 2026 statements.')
+  const grid=element('div',null,'cast')
+  const status=element('p','Printing the covers…','note')
+  status.role='status'
+  details('All 26 money types',intro,status,grid)
+  try{
+    await coversReady()
+    if(!grid.isConnected)return
+    const cast=sampleCast()
+    const missing=Object.keys(art).length<5||editions.some(key=>art[key]?.dataset.edition!==key)
+    if(missing){
+      status.textContent='Some illustrations could not load. A few covers use alternate art. Reopen the page when your connection improves.'
+    }else status.remove()
+    for(const [i,name] of titles.entries()){
+      if(i%4===0)await new Promise(requestAnimationFrame)
+      if(!grid.isConnected)return
+      const s=cast.get(name)
+      if(!s)throw Error('Missing fictional example')
+      const panels=comic(s)
+      const full=drawCard(s,panels,art,true)
+      const tile=action('',()=>{
+        start(s,true,'Fictional example',false,true)
+      },'issue-cover')
+      tile.setAttribute('aria-label','Open '+name+' sample')
+      const small=element('canvas')
+      small.width=480
+      small.height=600
+      small.setAttribute('aria-hidden','true')
+      const ctx=small.getContext('2d',{alpha:false})
+      ctx.imageSmoothingQuality='high'
+      ctx.drawImage(full,0,0,small.width,small.height)
+      full.width=0
+      const label=element('span',name)
+      tile.append(small,label)
+      grid.append(tile)
+    }
+  }catch{
+    if(!grid.isConnected)return
+    grid.before(element('p','The gallery couldn’t finish loading. Close it and try again.','warning'))
+    status.remove()
+  }
+}
+
+$('types').onclick=openGallery
+$('other').onclick=openGallery
+$('other').textContent='All 26 types'
 function show(n,autoplay=running){
   if(!year||n<0||n>=panels.length)return
   pause(true)
@@ -374,8 +501,8 @@ function show(n,autoplay=running){
   $('other').hidden=!(final && fictional)
   $('summary').hidden=$('meet').hidden=!final
   $('summary').replaceChildren()
-  if(final) $('summary').append(element('blockquote','“'+p.motto+'”'))
-  $('coverage').textContent=final?'':range(year)
+  if(final) $('summary').append(activitySummary(year))
+  $('coverage').textContent=range(year)
   $('chart').hidden=!(p.chart || p.frame===3 && (year.peaks.includes(p.heading)||p.heading.includes('months tied')))
   if(!$('chart').hidden){
     $('chart').setAttribute('role','img')
@@ -400,7 +527,9 @@ function show(n,autoplay=running){
     b.firstChild.style.transform=''
   })
   sound.scene(p.frame,autoplay&&!final)
-  paint(p.illustration??p.frame,p.art,p.palette)
+  const portrait=final&&portraitFor(p,art)
+  if(portrait)paint(portrait.frame,portrait.sheet,p.palette,portrait.description)
+  else paint(p.illustration??p.frame,p.art,p.palette)
   setSize()
   if(autoplay && !final) play()
   scrollTo(0,0)
@@ -449,7 +578,8 @@ function share(){
   const options=element('div',null,'row')
   const preview=element('figure')
   const actions=element('div',null,'row')
-  options.append(label,action('Change cover',()=>{style=(style+1)%3;update()}))
+  const change=action('Change cover',()=>{style=(style+1)%3;update()})
+  options.append(label,change)
   actions.append(send,save)
   details('Your cover',preview,options,status,actions)
   function update(){
@@ -464,25 +594,41 @@ function share(){
     card.toBlob(blob=>{
       if(id!==exportId||!preview.isConnected)return
       if(!blob){status.textContent='Couldn’t save an image on this device. Try a screenshot.';return}
-      picture=new File([blob],'money-in-motion-'+year.year+'.png',{type:'image/png'})
+      const type=panels.at(-1).heading.toLowerCase().replace(/[^a-z]+/g,'-')
+      picture=new File([blob],'money-'+type+'-'+year.year+'-'+(style+1)+'.png',{type:'image/png'})
       send.hidden=!(navigator.share&&navigator.canShare?.({files:[picture]}))
       save.className=send.hidden?'primary':'quiet'
       save.disabled=send.disabled=false
     },'image/png')
   }
   counts.onchange=update
-  update()
+  status.textContent='Preparing your illustration…'
+  save.disabled=send.disabled=change.disabled=counts.disabled=true
+  coversReady().then(()=>{
+    if(!preview.isConnected)return
+    counts.disabled=change.disabled=false
+    update()
+  })
 }
 
+let artReady
+async function coversReady(){
+  // A stalled alternate sheet must not prevent a reader from saving a cover.
+  let timer
+  const timeout=new Promise(resolve=>{timer=setTimeout(resolve,5000)})
+  try{await Promise.race([Promise.all([artReady,document.fonts.ready]),timeout])}
+  finally{clearTimeout(timer)}
+}
+async function loadSheet(key){
+  const image=new Image()
+  image.src='artwork/'+key+'.webp'
+  await image.decode()
+  image.dataset.edition=key
+  art[key]=image
+  return image
+}
 async function loadArt(){
-  const images=editions.map(async key=>{
-    const image=new Image()
-    image.src='artwork/'+key+'.webp'
-    await image.decode()
-    image.dataset.edition=key
-    art[key]=image
-    return image
-  })
+  const images=editions.map(loadSheet)
   let first
   try{ first=await Promise.any(images) }
   catch{ window.retryOpening();return }
@@ -491,7 +637,14 @@ async function loadArt(){
   $('choose').disabled=$('sample').disabled=false
   paint()
   setSize()
-  await Promise.allSettled(images)
+  artReady=Promise.allSettled([...images,loadSheet('spotlight'),loadSheet('encore')])
+  $('types').disabled=false
+  if(location.hash==='#types'&&!modal.open&&!year)openGallery()
+  await artReady
   if(!year)paint()
+  else if(index===panels.length-1){
+    const end=panels[index], cover=portraitFor(end,art)
+    if(cover)paint(cover.frame,cover.sheet,end.palette,cover.description)
+  }
 }
 loadArt()

@@ -1,3 +1,5 @@
+import { portraitFor } from './cast.js'
+
 const WIDTH = 1080
 const HEIGHT = 1350
 const ART = {x: 35, y: 112, width: 1010, height: 906}
@@ -62,7 +64,8 @@ export function drawCard(s, frames, art, sample, includeCounts = false, style = 
   const openingEdition = STYLES.findIndex(theme => theme.art === closing.art)
   const theme = STYLES[(Math.max(0, openingEdition) + variant) % STYLES.length]
   const scene = variant===0 ? closing : scenes[(lead + variant) % scenes.length]
-  const portrait = art[theme.art] ?? art.day ?? art.night ?? art.lagoon
+  const cover = variant===0 ? portraitFor(closing,art) : null
+  const portrait = art[cover?.sheet] ?? art[theme.art] ?? art.day ?? art.night ?? art.lagoon
   if (!portrait) throw new Error('The comic artwork is still loading.')
 
   const persona = closing.heading
@@ -84,7 +87,7 @@ export function drawCard(s, frames, art, sample, includeCounts = false, style = 
     persona,
     thought,
     ...figures.map(([value, label]) => value + ' ' + label.toLowerCase()),
-    'Comic illustration of a caped wallet in Lagos',
+    cover?.description ?? 'Comic illustration of a caped wallet in Lagos',
     'joinallworld.com/money',
   ].join('. ')
   canvas.setAttribute('role', 'img')
@@ -100,7 +103,7 @@ export function drawCard(s, frames, art, sample, includeCounts = false, style = 
   print(ctx, 'ALLWORLD COMICS', {x: 49, y: 56, size: 45, color: '#171410', width: 358})
   print(ctx, String(s.year), {x: 1044, y: 58, size: 71, color: theme.ink, align: 'right', width: 270})
 
-  paintArt(ctx, portrait, scene.illustration??scene.frame)
+  paintArt(ctx, portrait, cover?.frame ?? scene.illustration ?? scene.frame)
   ctx.strokeStyle = theme.ink
   ctx.lineWidth = 7
   ctx.strokeRect(ART.x, ART.y, ART.width, ART.height)

@@ -11,6 +11,7 @@ artwork/barlowcondensed-OFL.txt artwork/body.woff2 artwork/cover.jpg artwork/day
 vendor/LICENSE-pdfjs.txt vendor/pdf.min.mjs vendor/pdf.worker.min.mjs
 pdf/access.js pdf/ecobank.js pdf/fcmb.js pdf/firstbank.js pdf/generic.js pdf/grouped.js pdf/gtbanks.js pdf/helpers.js pdf/kuda.js pdf/layout.js pdf/moniepoint.js pdf/opay.js pdf/palmpay.js pdf/read.js pdf/reconcile.js pdf/sterling.js pdf/uba.js pdf/wema.js pdf/zenith.js`.trim().split(/\s+/)
 
+files.push('cast.js','artwork/spotlight.webp','artwork/encore.webp')
 for (const [id] of examples) {
   if (!/^[a-z]+$/.test(id)) throw Error('Invalid practice identifier')
   for (const type of ['pdf','xlsx']) files.push('examples/fictional-' + id + '-2026.' + type)

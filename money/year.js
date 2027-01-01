@@ -48,7 +48,9 @@ export function summaries(rows) {
       run=Date.parse(sequence[i])-Date.parse(sequence[i-1])===86400000 ? run+1 : 1
       longest=Math.max(longest,run)
     }
-    return {...s, longest, dailyPeak:Math.max(...dates.values()), count, net:s.incoming-s.outgoing, days:dates.size, peak, peaks,
+    // Keep only counts per active date for the private, expandable calendar.
+    const calendar=sequence.map(date=>({date,count:dates.get(date)}))
+    return {...s, calendar, longest, dailyPeak:Math.max(...dates.values()), count, net:s.incoming-s.outgoing, days:dates.size, peak, peaks,
       active:s.monthly.filter(x=>x.count>0).length, weekendPct:Math.round(100*s.weekend/count)}
   }).sort((a,b)=>b.year-a.year)
 }
