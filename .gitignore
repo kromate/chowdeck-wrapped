@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/build.mjs
+!/kitchen.mjs
+!/site/
+!/site/index.html
+!/site/_headers
+!/site/robots.txt
+!/site/client.json
+!/site/comic.css
+!/site/model.js
+!/site/history.js
+!/site/connect.js
+!/site/reader.js
+!/site/example.csv

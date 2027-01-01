@@ -1,0 +1,4 @@
+order_id,created_at,vendor_name,status
+example-1,2026-01-03 09:20,Example Kitchen,delivered
+example-2,2026-10-21 22:31,Fictional Cafe,completed
+example-3,2026-12-04 10:40,Example Kitchen,cancelled

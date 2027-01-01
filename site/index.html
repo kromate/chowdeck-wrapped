@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#fff6dc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.chowdeck.com/oauth/token https://api.chowdeck.com/mcp; object-src 'none'">
+<script src="connect.js"></script>
+<title>My year on Chowdeck · Allworld Comics</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="display.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comic.css">
+<script defer src="model.js"></script>
+<script defer src="history.js"></script>
+<script defer src="source.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="max" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+ <symbol id="min" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+</svg>
+<main id="spread" data-view="cover">
+<header>
+ <button id="home" aria-label="Allworld Comics cover"><img src="mark.svg" width="34" height="34" alt=""><b>allworld</b><i>Comics</i></button>
+ <div class="tools">
+  <button id="source" aria-label="View source code" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#code"/></svg><span>View source</span></button>
+  <button id="expand" aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#max"/></svg></button>
+ </div>
+</header>
+<div id="stage">
+ <div id="ink" role="img"></div>
+ <div id="bubble" aria-hidden="true"></div>
+</div>
+<section id="page">
+ <div id="progress" hidden aria-label="Choose a panel"></div>
+ <div id="content">
+   <div class="edition"><span id="mode">Sample issue</span><span id="issue">2026</span></div>
+   <h1 id="headline" tabindex="-1"><span>My year on</span><span>Chowdeck</span></h1>
+   <p id="narrative" aria-live="polite"></p>
+   <div id="cast" role="group" aria-label="Choose a fictional story"></div>
+   <div id="numbers" hidden></div>
+   <div id="controls">
+     <button id="back" aria-label="Previous panel" hidden><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button id="next"><span>Read sample</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button id="mine" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#lock"/></svg><span>Get my recap</span></button>
+     <button id="stats" hidden>My stats</button>
+   </div>
+ </div>
+ <footer>Allworld Comics · Not an official Chowdeck year in review.</footer>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <div id="details"></div>
+</dialog>
+<noscript>This illustrated recap needs JavaScript.</noscript>
+</body></html>

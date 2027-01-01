@@ -1,0 +1,17 @@
+{
+  "client_id": "https://joinallworld.com/chowdeck/client.json",
+  "client_name": "Allworld Comics · My 2026 on Chowdeck",
+  "client_uri": "https://joinallworld.com/chowdeck/",
+  "application_type": "web",
+  "redirect_uris": [
+    "https://joinallworld.com/chowdeck/"
+  ],
+  "grant_types": [
+    "authorization_code"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "scope": "orders:read"
+}
