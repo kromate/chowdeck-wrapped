@@ -7,27 +7,6 @@ const STYLES = [
   {art: 'lagoon', paper: '#DAFFE9', ink: '#093B2C', title: '#075240', pop: '#EFFF64', footer: '#093B2C', footerText: '#DAFFE9'},
 ]
 
-const THOUGHTS = new Map([
-  ['the one-day wonder', 'A brief appearance can steal the show.'],
-  ['weekend headliner', 'The weekend had its own soundtrack.'],
-  ['the steady beat', 'You found a rhythm and made it yours.'],
-  ['the scene stealer', 'Your wallet knows how to take the spotlight.'],
-  ['city in motion', 'Your wallet knows every shortcut in town.'],
-  ['the pace setter', 'Your wallet moved to its own rhythm.'],
-  ['the marathoner', 'Your wallet went the distance.'],
-  ['one take wonder', 'You made it look effortless.'],
-  ['the year regular', 'The calendar couldn’t shake your wallet.'],
-  ['the all-week cast', 'The whole week got a speaking part.'],
-  ['the big-scene lead', 'Your wallet knew when to make an entrance.'],
-  ['the quiet cut', 'Even the quiet scenes earned their place.'],
-  ['the short feature', 'A short feature can still get an encore.'],
-])
-
-function thoughtFor(persona) {
-  return THOUGHTS.get(persona.toLowerCase()) ??
-    (persona.endsWith(' headliner') ? 'Your calendar has a main character.' : 'Your wallet had a story to tell.')
-}
-
 function print(ctx, text, {x, y, size, color, width, align = 'left', face = 'Press', weight = 800}) {
   ctx.textAlign = align
   ctx.textBaseline = 'middle'
@@ -80,14 +59,14 @@ export function drawCard(s, frames, art, sample, includeCounts = false, style = 
   const scenes = [...new Map(frames.map(scene => [scene.frame, scene])).values()]
   const lead = closing.palette % scenes.length
   const variant = Number.isInteger(style) && style >= 0 ? style % STYLES.length : 0
-  const openingEdition = STYLES.findIndex(theme => theme.art === scenes[lead].art)
+  const openingEdition = STYLES.findIndex(theme => theme.art === closing.art)
   const theme = STYLES[(Math.max(0, openingEdition) + variant) % STYLES.length]
-  const scene = scenes[(lead + variant) % scenes.length]
+  const scene = variant===0 ? closing : scenes[(lead + variant) % scenes.length]
   const portrait = art[theme.art] ?? art.day ?? art.night ?? art.lagoon
   if (!portrait) throw new Error('The comic artwork is still loading.')
 
   const persona = closing.heading
-  const thought = thoughtFor(persona)
+  const thought = closing.motto
   const canvas = document.createElement('canvas')
   canvas.width = WIDTH
   canvas.height = HEIGHT
@@ -121,7 +100,7 @@ export function drawCard(s, frames, art, sample, includeCounts = false, style = 
   print(ctx, 'ALLWORLD COMICS', {x: 49, y: 56, size: 45, color: '#171410', width: 358})
   print(ctx, String(s.year), {x: 1044, y: 58, size: 71, color: theme.ink, align: 'right', width: 270})
 
-  paintArt(ctx, portrait, scene.frame)
+  paintArt(ctx, portrait, scene.illustration??scene.frame)
   ctx.strokeStyle = theme.ink
   ctx.lineWidth = 7
   ctx.strokeRect(ART.x, ART.y, ART.width, ART.height)

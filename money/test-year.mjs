@@ -25,9 +25,7 @@ test('years are separate, newest first, with exact kobo totals and calendar-mont
     assert.equal(month(0), 'January');
     assert.equal(month(11), 'December');
     assert.deepEqual(latest.peaks, ['January']);
-    for (const [heading, value] of [['Money in', 101_001], ['Money out', 37_034]]) {
-        assert.equal(comic(latest).find((page) => page.heading === heading).amount, value);
-    }
+    assert.ok(comic(latest).every(page => !('amount' in page)));
 });
 
 test('leap-day and weekend calculations use the printed calendar, including an unordered streak', () => {
@@ -44,7 +42,7 @@ test('a single busy day and tied months preserve all transaction counts and fact
     assert.deepEqual([one.count, one.days, one.dailyPeak, one.longest, one.weekendPct], [1, 1, 1, 1, 100]);
     assert.equal(oneStory[0].heading, '1 move');
     assert.equal(oneStory.at(-1).heading, 'The one-day wonder');
-    assert.ok(oneStory.find((page) => page.heading === 'Money out').body.startsWith('No debits'));
+    assert.ok(oneStory.at(-1).motto);
     const tie = summary(debit('2026-01-02', 200), credit('2026-01-02', 100), debit('2026-02-06', 300), debit('2026-02-06', 200));
     assert.deepEqual(tie.peaks, ['January', 'February']);
     assert.deepEqual([tie.dailyPeak, tie.peak, tie.days, tie.outCount], [2, 2, 2, 3]);
@@ -144,14 +142,6 @@ function role(page) {
     return subjectLabels.get(page.heading) ?? ['opening', 'credit', 'debit', null, 'weekday', 'finish'][page.frame];
 }
 
-const openingLines = ['Cue the alert', 'Money came through', 'Incoming scene', 'No credits appear in these rows'];
-const closingLines = ['Over to the outflow', 'Off it went', 'Cut to the other side', 'No debits appear in these rows'];
-
-function flowVariant(page) {
-    const lines = page.frame === 1 ? openingLines : closingLines;
-    return lines.indexOf(page.body.split('.')[0]);
-}
-
 test('story choices and captions depend on activity patterns rather than money amounts', () => {
     const dates = ['2026-01-01', '2026-01-02', '2026-01-03', '2026-02-03', '2026-02-04'];
     const rows = dates.map((date, i) => i === 3 ? credit(date, 205) : debit(date, 101));
@@ -193,9 +183,9 @@ test('10,000 deterministic fictional statements measure presentation and narrati
         count(visualSpeech, JSON.stringify([sequence, art, variations]));
         count(structures, sequence);
         count(narrative, JSON.stringify([title, sequence]));
-        const flowVariants = pages.filter(page => page.amount !== null).map(flowVariant);
-        assert.ok(flowVariants.every(value => value >= 0));
-        count(complete, JSON.stringify([title, sequence, art, variations, flowVariants]));
+        assert.ok(pages.every(page => !('amount' in page) && !/₦|money in$|money out$/i.test(page.heading + ' ' + page.body)));
+        assert.ok(pages.at(-1).motto);
+        count(complete, JSON.stringify([title, sequence, art, variations, pages[1].heading]));
         count(base, archetype(current)[0]);
         count(displayed, title);
         if (i === 0 || i === cases - 1) assert.deepEqual(comic(current), pages);
@@ -219,3 +209,10 @@ test('10,000 deterministic fictional statements measure presentation and narrati
         displayedArchetypes: Object.fromEntries(displayed),
     }));
 });
+
+test('big move describes concentration without inferring a purchase or exposing money', () => {
+    const rows = [10,20,30,40,500].map((v,i)=>debit('2026-02-0'+(i+1),v))
+    const story=comic(summaries(rows)[0])
+    assert.equal(story.at(-1).heading,'Big Move Boss')
+    assert.doesNotMatch(JSON.stringify(story),/₦|500|purchase|big spender/i)
+})

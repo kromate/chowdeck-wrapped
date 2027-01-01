@@ -26,6 +26,8 @@
 <symbol id="full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
 <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="audible" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z" fill="currentColor"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
 </svg>
@@ -34,6 +36,7 @@
 <button id="home" aria-label="Allworld Comics home"><img src="artwork/mark.svg" alt="" width="31" height="31"><strong>allworld</strong><em>Comics</em></button>
 <div class="tools">
 <button id="source" aria-label="View source" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#code"/></svg><span>View source</span></button>
+<button id="sound" aria-label="Music and sound effects" aria-pressed="true" hidden><svg aria-hidden="true"><use href="#audible"/></svg></button>
 <button id="screen" aria-label="Full screen" hidden><svg aria-hidden="true"><use href="#full"/></svg></button>
 </div>
 </header>
@@ -45,7 +48,7 @@
 <div id="intro">
 <div class="tag">Bank statement special</div>
 <h1 id="title" tabindex="-1">Money<br><i>in motion</i></h1>
-<p class="lede">Your wallet had a year. Turn your bank statement into a comic.</p>
+<p class="lede">What’s your money type? Turn your bank statement into a comic.</p>
 <div class="actions">
 <button class="primary" id="choose" disabled><svg aria-hidden="true"><use href="#up"/></svg>Choose statement</button>
 <button id="sample" disabled><svg aria-hidden="true"><use href="#play"/></svg>Play a sample</button>
@@ -53,6 +56,7 @@
 <input type="file" id="file" hidden accept=".pdf,.csv,.tsv,.xlsx">
 <div id="formats">Naira accounts · PDF, CSV or XLSX · Up to 15 MB</div>
 <div id="privacy"><svg aria-hidden="true"><use href="#lock"/></svg><span>Your file stays on this device.</span> <button id="how" aria-haspopup="dialog">How it works</button></div>
+<button id="examples" aria-haspopup="dialog">Download practice statements <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 <noscript>Enable JavaScript to read a statement on this device.</noscript>
 <div id="boot" role="status">Opening the comic…</div>
 </div>
@@ -71,7 +75,7 @@
 <button id="skip">My stats</button>
 </div>
 <a id="meet" href="https://app.joinallworld.com/" target="_blank" rel="noopener noreferrer" hidden><img src="artwork/mark.svg" width="29" height="29" alt=""><span>Meet your people on Allworld</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<div class="exit"><button id="clear">Clear my recap</button><button id="other" hidden>Another sample</button></div>
+<div class="exit"><button id="private" hidden aria-haspopup="dialog">Private totals</button><button id="clear">Clear my recap</button><button id="other" hidden>Another sample</button></div>
 </div>
 </section>
 </main>

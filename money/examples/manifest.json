@@ -1,0 +1,106 @@
+[
+  {
+    "id": "access",
+    "bank": "Access Bank",
+    "file": "fictional-access-2026.pdf",
+    "count": 81,
+    "incoming": 132106161,
+    "outgoing": 23388850
+  },
+  {
+    "id": "opay",
+    "bank": "OPay",
+    "file": "fictional-opay-2026.pdf",
+    "count": 103,
+    "incoming": 49089050,
+    "outgoing": 14910839
+  },
+  {
+    "id": "kuda",
+    "bank": "Kuda",
+    "file": "fictional-kuda-2026.pdf",
+    "count": 73,
+    "incoming": 103223001,
+    "outgoing": 20604039
+  },
+  {
+    "id": "ecobank",
+    "bank": "Ecobank",
+    "file": "fictional-ecobank-2026.pdf",
+    "count": 65,
+    "incoming": 183497738,
+    "outgoing": 20643453
+  },
+  {
+    "id": "fcmb",
+    "bank": "FCMB",
+    "file": "fictional-fcmb-2026.pdf",
+    "count": 74,
+    "incoming": 135546458,
+    "outgoing": 23433255
+  },
+  {
+    "id": "firstbank",
+    "bank": "FirstBank",
+    "file": "fictional-firstbank-2026.pdf",
+    "count": 55,
+    "incoming": 86091450,
+    "outgoing": 13519461
+  },
+  {
+    "id": "gtbank",
+    "bank": "GTBank",
+    "file": "fictional-gtbank-2026.pdf",
+    "count": 89,
+    "incoming": 205075676,
+    "outgoing": 27501546
+  },
+  {
+    "id": "moniepoint",
+    "bank": "Moniepoint",
+    "file": "fictional-moniepoint-2026.pdf",
+    "count": 112,
+    "incoming": 77350975,
+    "outgoing": 20755779
+  },
+  {
+    "id": "palmpay",
+    "bank": "PalmPay",
+    "file": "fictional-palmpay-2026.pdf",
+    "count": 68,
+    "incoming": 35554900,
+    "outgoing": 5129223
+  },
+  {
+    "id": "sterling",
+    "bank": "Sterling Bank",
+    "file": "fictional-sterling-2026.pdf",
+    "count": 67,
+    "incoming": 168358000,
+    "outgoing": 26578909
+  },
+  {
+    "id": "uba",
+    "bank": "UBA",
+    "file": "fictional-uba-2026.pdf",
+    "count": 90,
+    "incoming": 71916950,
+    "outgoing": 20316973
+  },
+  {
+    "id": "wema",
+    "bank": "Wema Bank (ALAT)",
+    "file": "fictional-wema-2026.pdf",
+    "count": 63,
+    "incoming": 137220414,
+    "outgoing": 13347830
+  },
+  {
+    "id": "zenith",
+    "bank": "Zenith Bank",
+    "file": "fictional-zenith-2026.pdf",
+    "count": 79,
+    "incoming": 246406733,
+    "outgoing": 44619962
+  }
+]

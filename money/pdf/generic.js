@@ -33,8 +33,11 @@ export const parseGenericStatement = (doc) => {
         return statement;
     const mainAccount = readPages(untilNextAccount(pages), doc.dateOrder);
     const hasEnd = mainAccount && (mainAccount.closingBalance ?? mainAccount.totalDebits) !== null;
-    return hasEnd && isTrusted(reconcile(mainAccount)) ? mainAccount : statement;
+    if (hasEnd && isTrusted(reconcile(mainAccount)))
+        return mainAccount;
+    return readCompactCashTable(pages) ?? statement;
 };
+
 const readPages = (pages, dateOrder) => {
     const asPrinted = readTable(pages, (rows) => rows.flat(), dateOrder);
     return asPrinted && isTrusted(reconcile(asPrinted)) ? asPrinted : readTable(pages, withoutRepeats, dateOrder);
@@ -495,3 +498,104 @@ const findFooterTotals = (tables, findColumn, column) => tables.flatMap(({ lines
 const closestTo = (target, figures) => figures.length === 0
     ? null
     : figures.reduce((best, figure) => Math.abs(figure - target) < Math.abs(best - target) ? figure : best);
+
+const COMPACT_CASH_HEADINGS = /^date (?:description|narration|details) (?:out in|in out) balance$/i;
+const SHORT_DATE = String.raw`\d{1,2} [a-z]{3}`;
+const COMPACT_PERIOD = new RegExp(`^(${SHORT_DATE})(?: (\\d{4}))? (?:-|–|—|to) (${SHORT_DATE}) (\\d{4})$`, 'i');
+const COMPACT_ROW = new RegExp(`^(${SHORT_DATE})\\s+(.+)$`, 'i');
+const CASH_CELL = /^-?(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2}$/;
+const CASH_FOOTER = /^totals?(?: activity)?$/i;
+const isSafeCash = (amount) => Number.isSafeInteger(Math.round(amount * 100));
+
+const compactPeriod = (lines) => {
+    const declarations = lines.flatMap((line, index) => {
+        const label = line.findIndex((word, i) => /^statement$/i.test(word.text) && /^period:?$/i.test(line[i + 1]?.text ?? ''));
+        if (label < 0)
+            return [];
+        const start = line[label];
+        const below = lines[index + 1]?.filter((word) =>
+            word.y - start.y <= start.size * 3 && word.left >= start.left - start.size * 3
+        ) ?? [];
+        return [textOf(line.length > label + 2 ? line.slice(label + 2) : below)];
+    });
+    const range = declarations.length === 1 && declarations[0].match(COMPACT_PERIOD);
+    if (!range)
+        return null;
+    const [, first, firstYear, last, lastYear] = range;
+    const start = parseDate(`${first} ${firstYear ?? lastYear}`);
+    const end = parseDate(`${last} ${lastYear}`);
+    if (!start || !end || start > end || end.getFullYear() - start.getFullYear() > 1)
+        return null;
+    return { start, end, years: new Set([start.getFullYear(), end.getFullYear()]) };
+};
+
+const compactCashCells = (line, headings) => {
+    if (line.length < 4)
+        return null;
+    const words = line.slice(-3);
+    const fits = (word, heading) => Math.min(Math.abs(word.right - heading.right), Math.abs(word.left - heading.left)) <= word.size;
+    if (line.at(-4).right > Math.min(headings[0].left, words[0].left) || words.some((word, i) => !fits(word, headings[i])))
+        return null;
+    const values = words.map(({ text }, index) => {
+        if (index < 2 && /^[-–—]$/.test(text))
+            return 0;
+        return CASH_CELL.test(text) ? parseMoney(text) : null;
+    });
+    if (values.some((value) => value === null || !isSafeCash(value)))
+        return null;
+    const [debit, credit, balance] = headings[0].text.toLowerCase() === 'out' ? values : [values[1], values[0], values[2]];
+    return debit < 0 || credit < 0 ? null : { debit, credit, balance, label: textOf(line.slice(0, -3)) };
+};
+
+const readCompactCashTable = (pages) => {
+    // Short dates only have meaning in a single table with a printed date range and account summaries.
+    const [lines] = pages;
+    if (pages.length !== 1)
+        return null;
+    const headingRows = lines.filter((line) => COMPACT_CASH_HEADINGS.test(textOf(line)));
+    if (headingRows.length !== 1)
+        return null;
+    const [heading] = headingRows;
+    const split = lines.indexOf(heading);
+    const header = lines.slice(0, split);
+    const currencyMarks = new Set(header.flatMap((line) =>
+        Array.from(textOf(line).matchAll(/\b([A-Z]{3})\s+(?=-?\d[\d,]*\.\d{2}\b)|([₦$€£])(?=\s*-?\d)/g),
+            ([, code, symbol]) => code ?? symbol)));
+    if (currencyMarks.size === 0 || [...currencyMarks].some((mark) => mark !== 'NGN' && mark !== '₦'))
+        return null;
+    const period = compactPeriod(header);
+    const balances = (label) => [...new Set(findFigures(header, label))];
+    const opening = balances(FIGURES.opening);
+    const closing = balances(FIGURES.closing);
+    if (!period || opening.length !== 1 || closing.length !== 1 || !isSafeCash(opening[0]) || !isSafeCash(closing[0]))
+        return null;
+    const cashColumns = heading.slice(-3);
+    const body = lines.slice(split + 1);
+    const footer = body.findIndex((line) => CASH_FOOTER.test(textOf(line.slice(0, -3))));
+    const totals = footer > 0 ? compactCashCells(body[footer], cashColumns) : null;
+    const hasExtraRows = body.slice(footer + 1).some((line) => /^(?:\d{1,2} [a-z]{3}\b|totals?\b)/i.test(textOf(line)));
+    if (!totals || hasExtraRows || totals.balance !== closing[0] ||
+        balances(FIGURES.debits).some((amount) => amount !== totals.debit) ||
+        balances(FIGURES.credits).some((amount) => amount !== totals.credit))
+        return null;
+    const transactions = [];
+    for (const line of body.slice(0, footer)) {
+        const cells = compactCashCells(line, cashColumns);
+        if (!cells)
+            return null;
+        const match = cells.label.match(COMPACT_ROW);
+        const movement = fromColumns(cells.debit, cells.credit);
+        if (!match || !movement)
+            return null;
+        const [, shortDate, description] = match;
+        const dates = [...period.years].map((year) => parseDate(`${shortDate} ${year}`))
+            .filter((date) => date && date >= period.start && date <= period.end);
+        if (dates.length !== 1)
+            return null;
+        transactions.push({ date: dates[0], description, ...movement, balance: cells.balance });
+    }
+    return {
+        openingBalance: opening[0], closingBalance: closing[0],
+        totalDebits: totals.debit, totalCredits: totals.credit, transactions
+    };
+};

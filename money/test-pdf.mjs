@@ -175,6 +175,59 @@ function genericStatement(...headers) {
     ];
 }
 
+function compactCashStatement({
+    period = '01 Jan - 31 Jan 2026', firstDate = '03 Jan',
+    firstBalance = '150.00', firstDebit = '-', firstCredit = '50.00',
+    summaryCredit = '50.00', totalDebit = '30.00', closing = '120.00', creditCurrency = 'NGN',
+} = {}) {
+    return [
+        'Fictional bank statement',
+        [[28, 'Fictional account'], [420, 'Statement Period']],
+        [[28, sampleName], [410, period]],
+        [[28, 'Opening Balance'], [220, 'Money In'], [450, 'Closing Balance']],
+        [[28, 'NGN 100.00'], [220, `${creditCurrency} ${summaryCredit}`], [450, 'NGN 120.00']],
+        [[28, 'Date'], [120, 'Description'], [340, 'Out'], [410, 'In'], [500, 'Balance']],
+        [[28, firstDate], [120, 'Fixture credit'], [340, firstDebit], [410, firstCredit], [500, firstBalance]],
+        [[28, '05 Jan'], [120, 'Fixture debit'], [340, '30.00'], [410, '-'], [500, '120.00']],
+        [[28, 'Total Activity'], [340, totalDebit], [410, '50.00'], [500, closing]],
+    ];
+}
+
+test('Out and In columns use the one year each short date fits in the statement period', async () => {
+    const result = await readPdf(createPdf([compactCashStatement()]));
+    assert.deepEqual(result.rows, expected);
+    assert.equal(result.verification, 'Printed totals matched');
+
+    const spanningNewYear = compactCashStatement({ period: '01 Dec 2025 to 31 Jan 2026', firstDate: '03 Dec' });
+    const crossing = await readPdf(createPdf([spanningNewYear]));
+    assert.deepEqual(crossing.rows, [{ ...expected[0], date: '2025-12-03' }, expected[1]]);
+
+    const creditFirst = compactCashStatement().map((line) => {
+        if (!Array.isArray(line) || line.length < 4) return line;
+        const [[out, debit], [into, credit], balance] = line.slice(-3);
+        return [...line.slice(0, -3), [out, credit], [into, debit], balance];
+    });
+    assert.deepEqual((await readPdf(createPdf([creditFirst]))).rows, expected);
+});
+
+test('an Out and In table requires unique dates, unambiguous directions, and a complete matching cash record', async () => {
+    const invalid = [
+        ['missing statement period', { period: '' }],
+        ['ambiguous year', { period: '01 Jan 2025 to 31 Jan 2026' }],
+        ['out-of-period date', { firstDate: '03 Feb' }],
+        ['two nonzero movements', { firstDebit: '1.00' }],
+        ['swapped movement', { firstDebit: '50.00', firstCredit: '-' }],
+        ['contradictory running balance', { firstBalance: '151.00' }],
+        ['summary credit differs from footer', { summaryCredit: '51.00' }],
+        ['summary uses mixed currencies', { creditCurrency: 'USD' }],
+        ['printed debit total differs from rows', { totalDebit: '31.00' }],
+        ['footer and summary closing balances differ', { closing: '121.00' }],
+    ];
+    for (const [reason, options] of invalid) {
+        await assert.rejects(readPdf(createPdf([compactCashStatement(options)])), { code: 'PDF_UNVERIFIED' }, reason);
+    }
+});
+
 test('explicit month-first format takes priority and unresolved date choices fail closed', async () => {
     const monthFirst = await readPdf(createPdf([genericStatement('Date format: MM/DD/YYYY')]));
     assert.deepEqual(monthFirst.rows, expected);

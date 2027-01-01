@@ -4,11 +4,14 @@ import { readPdf, banks } from './pdf/read.js'
 import { readCsv } from './csv.js'
 import { readXlsx } from './xlsx.js'
 import { drawCard } from './card.js'
+import { soundtrack } from './sound.js'
+import { examples } from './examples.js'
 
 const $=id=>document.getElementById(id)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const modal=$('modal'), content=$('details')
 const art={}
+const sound=soundtrack($('sound'))
 const number=n=>n.toLocaleString('en-NG')
 const formatDate=iso=>Number(iso.slice(8))+' '+month(Number(iso.slice(5,7))-1).slice(0,3)
 const range=s=>formatDate(s.first)+(s.first===s.last?'':' – '+formatDate(s.last))
@@ -17,7 +20,7 @@ const money=kobo=>{
   return (kobo<0?'−':'')+'₦'+number(absolute/100n)+'.'+String(absolute%100n).padStart(2,'0')
 }
 
-let year, panels=[], index=0, fictional=false, reading=0, check='', expiry
+let year, panels=[], index=0, practiceFile=false, fictional=false, reading=0, check='', expiry
 let running=false, animation, started=0, elapsed=0, originalFocus
 const duration=7800
 
@@ -67,11 +70,33 @@ $('source').onclick=()=>details('Inside the comic',
   link('Inspect the CSV reader','./csv.js'),link('Inspect the Excel reader','./xlsx.js'),
   link('See how each story is chosen','./story.js'),
   'No bank affiliation. Allworld Comics uses your file as supplied. Only you choose whether to share an image.')
+$('examples').onclick=()=>{
+  const list=element('div',null,'files')
+  function download(label,file,bank){
+    const a=element('a',label)
+    a.href='examples/'+file
+    a.download=file
+    if(bank)a.setAttribute('aria-label','Download '+bank+' practice '+label)
+    return a
+  }
+  for(const [id,bank] of examples){
+    const row=element('div')
+    const base='fictional-'+id+'-2026'
+    row.append(element('strong',bank),download('PDF',base+'.pdf',bank),download('Excel',base+'.xlsx',bank))
+    list.append(row)
+  }
+  details('Practice files',
+    'Try a fictional 2026 account. Each pair has the same transactions in two formats. Allworld made these files for testing.',
+    download('Download all 13 pairs and totals (ZIP)','allworld-practice.zip'),
+    action('Choose a downloaded file',()=>{dismiss();$('file').click()},'primary'),list,
+    download('Expected totals (CSV)','expected.csv'))
+}
 $('how').onclick=()=>details('How it works',
   'Choose one naira account statement. Use a text PDF from your bank, a UTF-8 CSV or a single account sheet in XLSX. Scans and photos cannot be read.',
   'We check totals or running balances before accepting a PDF. For spreadsheets without either check, you’ll see a warning. Choose a year and check the dates before playing.',
   'Money in and out include transfers and reversals. Net movement means credits minus debits. A statement can cover only part of a year.',
   'For a PDF, choose a text statement up to 100 pages. If the layout is unfamiliar, try the bank selector or export CSV with transaction date, debit, credit and balance.',
+  'Tap the speaker to mute the soundtrack and effects. Your money type is a playful take on the activity in this file.',
   'Close or clear the recap to discard it. Idle recaps clear after five minutes. Your share card hides money amounts and bank details.',
   action('Choose statement',()=>{dismiss();$('file').click()},'primary'))
 function remind(){
@@ -114,9 +139,11 @@ new ResizeObserver(setSize).observe($('scene'))
 document.fonts.ready.then(setSize)
 function reset(focus=true){
   pause()
+  sound.pause(true)
   dismiss(false)
   clearTimeout(expiry)
   year=null
+  practiceFile=false
   fictional=false
   panels=[]
   index=0
@@ -164,7 +191,7 @@ function totals(s){
     ['Net movement',money(s.net)],['Transactions',number(s.count)]])
 }
 
-function review(all,verification){
+function review(all,verification,practice=false){
   const select=element('select')
   select.id='year'
   for(const s of all) select.add(new Option(s.year,s.year))
@@ -173,15 +200,18 @@ function review(all,verification){
   const box=element('div')
   const display=()=>{
     const s=all[select.selectedIndex]
-    box.replaceChildren(element('p','Transactions from '+range(s)+' '+s.year,'note'), totals(s))
+    const amounts=element('details')
+    amounts.className='private'
+    amounts.append(element('summary','Check private totals'),totals(s))
+    box.replaceChildren(element('p',number(s.count)+' transactions · '+range(s)+' '+s.year,'note'),amounts)
   }
   select.onchange=display
   display()
   const unverified=verification.startsWith('Unverified')
   const basis=element('p',unverified?verification+'. Confirm the figures against your statement before playing.':verification+'.',''+(unverified?'warning':'note'))
-  details('Check your year',label,box,basis,
-    element('p','Only the selected year’s rows count. Both directions include transfers.','note'),
-    action('Play my year',()=>start(all[select.selectedIndex],false,verification),'primary'),
+  details('Check your year',...(practice?[element('p','Fictional practice file','note')]:[]),label,box,basis,
+    element('p','Only this year counts. The comic keeps your amounts private.','note'),
+    action('Play my year',()=>start(all[select.selectedIndex],false,verification,practice),'primary'),
     action('Choose another file',()=>{dismiss();$('file').click()}))
   remind()
 }
@@ -223,6 +253,7 @@ async function loadFile(file,bank='auto',password=''){
   details('Reading your year',status,meter,action('Cancel',()=>dismiss()))
   remind()
   const ext=file.name.split('.').at(-1).toLowerCase()
+  const practice=examples.some(([id])=>file.name.startsWith('fictional-'+id+'-2026'))
   try{
     if(!file.size || file.size>15*1024*1024) throw Error('Use a non-empty file up to 15 MB.')
     if(!['pdf','csv','tsv','xlsx'].includes(ext)) throw Error('Choose a PDF, CSV or XLSX statement for one naira account.')
@@ -235,7 +266,7 @@ async function loadFile(file,bank='auto',password=''){
     },bank):ext==='xlsx'?await readXlsx(file):readCsv(await file.text())
     if(id!==reading)return
     const years=summaries(result.rows)
-    review(years,result.verification)
+    review(years,result.verification,practice)
   }catch(error){
     if(id!==reading)return
     if(error.code==='PASSWORD'||error.code==='PDF_UNVERIFIED')return retry(file,error.message,bank,error.code==='PASSWORD')
@@ -269,7 +300,8 @@ function updateToggle(){
   $('toggle').title=label
   $('toggle').querySelector('use').setAttribute('href','#'+label.toLowerCase())
 }
-function pause(){
+function pause(transition=false){
+  if(!transition)sound.pause()
   if(running)elapsed+=performance.now()-started
   running=false
   cancelAnimationFrame(animation)
@@ -278,6 +310,7 @@ function pause(){
 function play(){
   if(!year||running||modal.open||index===panels.length-1)return
   running=true
+  sound.play()
   updateToggle()
   started=performance.now()
   const fill=$('progress').children[index].firstElementChild
@@ -290,9 +323,11 @@ function play(){
   }
   animation=requestAnimationFrame(tick)
 }
-function start(s,sample,verification){
+function start(s,sample,verification,practice=false){
   dismiss(false)
+  sound.pause(true)
   year=s
+  practiceFile=practice
   fictional=sample
   check=verification
   panels=comic(s)
@@ -300,14 +335,13 @@ function start(s,sample,verification){
   $('intro').hidden=true
   $('progress').replaceChildren(...panels.map((_,i)=>{
     const b=action('',()=>show(i),'')
-    b.setAttribute('aria-label',i===panels.length-1?'Summary':'Scene '+(i+1))
+    b.setAttribute('aria-label',i===panels.length-1?'My money type':'Scene '+(i+1))
     b.append(element('span'))
     return b
   }))
   $('home').setAttribute('aria-label',sample?'Return to cover':'Clear my recap')
   $('clear').textContent=sample?'Back to cover':'Clear my recap'
   $('issue').textContent=(sample?'Sample · ':check.startsWith('Unverified')?'Unchecked · ':'My year · ')+s.year
-  $('coverage').textContent=range(s)
   show(0,!motion.matches)
   $('headline').focus({preventScroll:true})
   remind()
@@ -328,23 +362,20 @@ $('sample').onclick=playSample
 $('other').onclick=playSample
 function show(n,autoplay=running){
   if(!year||n<0||n>=panels.length)return
-  pause()
+  pause(true)
   index=n
   elapsed=0
   const p=panels[n], final=n===panels.length-1
   $('book').dataset.page=final?'final':'story'
   $('speech').textContent=p.speech
-  $('headline').className=p.amount===null?'':'amount'
-  if(p.amount!=null){
-    const [whole,cents]=money(p.amount).slice(1).split('.')
-    $('headline').replaceChildren(element('i','₦'),whole,element('small','.'+cents))
-  }else $('headline').textContent=p.heading
+  $('headline').textContent=p.heading
   $('line').textContent=p.body
-  $('issue').textContent=(fictional?'Sample · ':check.startsWith('Unverified')?'Unchecked · ':'')+(p.amount!=null?p.heading+' · ':'')+year.year
+  $('issue').textContent=(fictional?'Sample · ':practiceFile?'Practice · ':check.startsWith('Unverified')?'Unchecked · ':'')+(final?'My money type · ':'')+year.year
   $('other').hidden=!(final && fictional)
   $('summary').hidden=$('meet').hidden=!final
   $('summary').replaceChildren()
-  if(final) $('summary').append(totals(year))
+  if(final) $('summary').append(element('blockquote','“'+p.motto+'”'))
+  $('coverage').textContent=final?'':range(year)
   $('chart').hidden=!(p.chart || p.frame===3 && (year.peaks.includes(p.heading)||p.heading.includes('months tied')))
   if(!$('chart').hidden){
     $('chart').setAttribute('role','img')
@@ -358,21 +389,27 @@ function show(n,autoplay=running){
       return bar
     }))
   }
+  $('private').hidden=!final
   $('toggle').hidden=final
   $('back').hidden=n===0
-  $('next').querySelector('span').textContent=final?'Share card':n===panels.length-2?'See summary':'Next'
-  $('skip').textContent=final?'Replay':'My stats'
+  $('next').querySelector('span').textContent=final?'Share my type':n===panels.length-2?'Reveal':'Next'
+  $('skip').textContent=final?'Replay':'My type'
   Array.from($('progress').children).forEach((b,i)=>{
     b.classList.toggle('past',i<n||final)
     b.setAttribute('aria-current',i===n?'step':'false')
     b.firstChild.style.transform=''
   })
-  paint(p.frame,p.art,p.palette)
+  sound.scene(p.frame,autoplay&&!final)
+  paint(p.illustration??p.frame,p.art,p.palette)
   setSize()
   if(autoplay && !final) play()
   scrollTo(0,0)
 }
 $('toggle').onclick=()=>running?pause():play()
+$('private').onclick=()=>details('Private totals',
+  element('p',range(year)+' '+year.year+' · '+check,'note'),totals(year),
+  'Credits and debits include transfers. The comic and share card both hide these amounts.',
+  action('Back to my type',()=>dismiss(),'primary'))
 $('next').onclick=()=>index===panels.length-1?share():show(index+1)
 $('back').onclick=()=>show(index-1)
 $('skip').onclick=()=>index===panels.length-1?show(0,!motion.matches):show(panels.length-1)
@@ -421,7 +458,7 @@ function share(){
     save.disabled=send.disabled=true
     status.textContent='Money amounts, bank and account details stay off the card.'
     let card
-    try{ card=drawCard(year,panels,art,fictional,counts.checked,style) }
+    try{ card=drawCard(year,panels,art,fictional||practiceFile,counts.checked,style) }
     catch{ preview.replaceChildren(); status.textContent='This browser could not draw the card. Try a different browser.';return }
     preview.replaceChildren(card)
     card.toBlob(blob=>{

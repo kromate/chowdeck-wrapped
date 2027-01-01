@@ -16,12 +16,15 @@ export function summaries(rows) {
     valid(year >= 1900 && year <= new Date().getUTCFullYear() + 1)
     valid([debit,credit].every(n => Number.isSafeInteger(n) && n >= 0) && (debit > 0) !== (credit > 0))
     if (!years.has(year)) years.set(year, {
-      year, first:date, last:date, incoming:0, outgoing:0, inCount:0, outCount:0, weekend:0,
+      year, first:date, last:date, incoming:0, outgoing:0, inCount:0, outCount:0, weekend:0, largestDebit:0, early:0, late:0,
       monthly:Array.from({length:12},()=>({count:0, credit:0, debit:0})), dates:new Map(), weekdays:Array(7).fill(0)
     })
     const s=years.get(year)
     s.incoming += credit
     s.outgoing += debit
+    s.largestDebit=Math.max(s.largestDebit,debit)
+    if(day.getUTCDate()<=7)s.early++
+    if(day.getUTCDate()>=22)s.late++
     valid(s.incoming <= MAX_AMOUNT && s.outgoing <= MAX_AMOUNT)
     if (credit) s.inCount++
     else s.outCount++

@@ -1,0 +1,201 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4145 >>
+stream
+0.36 0.12 0.33 rg 22 708 568 65 re f
+BT /F1 29 Tf 1 1 1 rg 40 738 Td (FICTIONAL PRACTICE SAMPLE) Tj ET
+BT /F1 12 Tf 1 1 1 rg 40 719 Td (Created for upload practice. Never issued by a bank.) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 686 Td (Parser format: OPay) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 669 Td (Currency: NGN) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 652 Td (Period: 01 Jan 2026 - 31 Dec 2026) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 635 Td (Opening Balance: 42,000.00) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 618 Td (Closing Balance: 383,782.11) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 601 Td (Total Debit: 149,108.39) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 584 Td (Total Credit: 490,890.50) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 567 Td (Fictional activity and example balances) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 550 Td (04 Jan 2026 10:28:00 04 Jan 2026 Sample Wallet top-up -- 28,500.00 70,500.00) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 533 Td (05 Jan 2026 11:35:00 05 Jan 2026 Sample Transport 710.25 -- 69,789.75) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 516 Td (06 Jan 2026 09:42:00 06 Jan 2026 Sample Transfer received -- 4,789.25 74,579.00) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 499 Td (13 Jan 2026 10:31:00 13 Jan 2026 Sample Subscription 524.05 -- 74,054.95) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 482 Td (14 Jan 2026 11:38:00 14 Jan 2026 Sample Cash withdrawal 2,069.00 -- 71,985.95) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 465 Td (15 Jan 2026 09:45:00 15 Jan 2026 Sample Transfer received -- 4,783.75 76,769.70) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 448 Td (22 Jan 2026 10:34:00 22 Jan 2026 Sample Home expenses 6,444.75 -- 70,324.95) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 431 Td (23 Jan 2026 11:41:00 23 Jan 2026 Sample Utility payment 1,783.26 -- 68,541.69) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 414 Td (24 Jan 2026 09:48:00 24 Jan 2026 Sample Transfer received -- 4,778.25 73,319.94) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 397 Td (02 Feb 2026 11:14:00 02 Feb 2026 Sample Wallet top-up -- 28,550.00 101,869.94) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 380 Td (03 Feb 2026 09:21:00 03 Feb 2026 Sample Transfer received -- 4,782.75 106,652.69) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 363 Td (11 Feb 2026 11:17:00 11 Feb 2026 Sample Subscription 522.30 -- 106,130.39) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 346 Td (12 Feb 2026 09:24:00 12 Feb 2026 Sample Cash withdrawal 2,067.25 -- 104,063.14) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 329 Td (13 Feb 2026 10:31:00 13 Feb 2026 Sample Transfer received -- 4,782.00 108,845.14) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 312 Td (20 Feb 2026 11:20:00 20 Feb 2026 Sample Home expenses 6,443.00 -- 102,402.14) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 295 Td (21 Feb 2026 09:27:00 21 Feb 2026 Sample Utility payment 1,781.51 -- 100,620.63) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 278 Td (22 Feb 2026 10:34:00 22 Feb 2026 Sample Transfer received -- 4,776.50 105,397.13) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 261 Td (01 Mar 2026 10:07:00 01 Mar 2026 Sample Wallet top-up -- 28,600.00 133,997.13) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 244 Td (08 Mar 2026 11:56:00 08 Mar 2026 Sample Subscription 515.80 -- 133,481.33) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 227 Td (09 Mar 2026 09:03:00 09 Mar 2026 Sample Cash withdrawal 2,060.75 -- 131,420.58) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 210 Td (10 Mar 2026 10:10:00 10 Mar 2026 Sample Transfer received -- 4,775.50 136,196.08) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 193 Td (18 Mar 2026 09:06:00 18 Mar 2026 Sample Home expenses 6,441.25 -- 129,754.83) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 176 Td (19 Mar 2026 10:13:00 19 Mar 2026 Sample Utility payment 1,779.76 -- 127,975.07) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 159 Td (20 Mar 2026 11:20:00 20 Mar 2026 Sample Transfer received -- 4,774.75 132,749.82) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 142 Td (27 Mar 2026 09:09:00 27 Mar 2026 Sample Grocery payment 3,366.57 -- 129,383.25) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 125 Td (28 Mar 2026 10:16:00 28 Mar 2026 Sample Subscription 514.30 -- 128,868.95) Tj ET
+BT /F1 12 Tf 0.36 0.12 0.33 rg 40 34 Td (Page 1 of 4   |   FICTIONAL ONLY) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3527 >>
+stream
+0.36 0.12 0.33 rg 22 708 568 65 re f
+BT /F1 29 Tf 1 1 1 rg 40 738 Td (FICTIONAL PRACTICE SAMPLE) Tj ET
+BT /F1 12 Tf 1 1 1 rg 40 719 Td (Created for upload practice. Never issued by a bank.) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 686 Td (Parser format: OPay) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 669 Td (Currency: NGN) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 652 Td (Fictional activity and example balances) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 635 Td (06 Apr 2026 09:42:00 06 Apr 2026 Sample Wallet top-up -- 28,650.00 157,518.95) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 618 Td (07 Apr 2026 10:49:00 07 Apr 2026 Sample Cash withdrawal 2,059.00 -- 155,459.95) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 601 Td (08 Apr 2026 11:56:00 08 Apr 2026 Sample Transfer received -- 4,773.75 160,233.70) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 584 Td (16 Apr 2026 10:52:00 16 Apr 2026 Sample Home expenses 6,439.50 -- 153,794.20) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 567 Td (17 Apr 2026 11:59:00 17 Apr 2026 Sample Utility payment 1,778.01 -- 152,016.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 550 Td (25 Apr 2026 10:55:00 25 Apr 2026 Sample Transfer received -- 4,758.00 156,774.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 533 Td (26 Apr 2026 11:02:00 26 Apr 2026 Sample Grocery payment 3,369.57 -- 153,404.62) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 516 Td (27 Apr 2026 09:09:00 27 Apr 2026 Sample Subscription 517.30 -- 152,887.32) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 499 Td (04 May 2026 10:28:00 04 May 2026 Sample Wallet top-up -- 28,500.00 181,387.32) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 482 Td (05 May 2026 11:35:00 05 May 2026 Sample Transfer received -- 4,767.25 186,154.57) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 465 Td (06 May 2026 09:42:00 06 May 2026 Sample Home expenses 6,448.00 -- 179,706.57) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 448 Td (13 May 2026 10:31:00 13 May 2026 Sample Utility payment 1,766.76 -- 177,939.81) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 431 Td (14 May 2026 11:38:00 14 May 2026 Sample Transfer received -- 4,761.75 182,701.56) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 414 Td (15 May 2026 09:45:00 15 May 2026 Sample Grocery payment 3,373.32 -- 179,328.24) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 397 Td (23 May 2026 11:41:00 23 May 2026 Sample Subscription 506.05 -- 178,822.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 380 Td (24 May 2026 09:48:00 24 May 2026 Sample Transfer received -- 4,761.00 183,583.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 363 Td (02 Jun 2026 11:14:00 02 Jun 2026 Sample Wallet top-up -- 28,550.00 212,133.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 346 Td (03 Jun 2026 09:21:00 03 Jun 2026 Sample Home expenses 6,441.50 -- 205,691.69) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 329 Td (11 Jun 2026 11:17:00 11 Jun 2026 Sample Utility payment 1,765.01 -- 203,926.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 312 Td (12 Jun 2026 09:24:00 12 Jun 2026 Sample Transfer received -- 4,760.00 208,686.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 295 Td (13 Jun 2026 10:31:00 13 Jun 2026 Sample Grocery payment 3,371.57 -- 205,315.11) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 278 Td (20 Jun 2026 11:20:00 20 Jun 2026 Sample Subscription 547.80 -- 204,767.31) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 261 Td (21 Jun 2026 09:27:00 21 Jun 2026 Sample Transfer received -- 4,754.50 209,521.81) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 244 Td (22 Jun 2026 10:34:00 22 Jun 2026 Sample Transfer fee 22.00 -- 209,499.81) Tj ET
+BT /F1 12 Tf 0.36 0.12 0.33 rg 40 34 Td (Page 2 of 4   |   FICTIONAL ONLY) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3763 >>
+stream
+0.36 0.12 0.33 rg 22 708 568 65 re f
+BT /F1 29 Tf 1 1 1 rg 40 738 Td (FICTIONAL PRACTICE SAMPLE) Tj ET
+BT /F1 12 Tf 1 1 1 rg 40 719 Td (Created for upload practice. Never issued by a bank.) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 686 Td (Parser format: OPay) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 669 Td (Currency: NGN) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 652 Td (Fictional activity and example balances) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 635 Td (01 Jul 2026 10:07:00 01 Jul 2026 Sample Wallet top-up -- 28,600.00 238,099.81) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 618 Td (08 Jul 2026 11:56:00 08 Jul 2026 Sample Utility payment 1,806.76 -- 236,293.05) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 601 Td (09 Jul 2026 09:03:00 09 Jul 2026 Sample Transfer received -- 4,753.50 241,046.55) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 584 Td (10 Jul 2026 10:10:00 10 Jul 2026 Sample Grocery payment 3,365.07 -- 237,681.48) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 567 Td (18 Jul 2026 09:06:00 18 Jul 2026 Sample Subscription 546.05 -- 237,135.43) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 550 Td (19 Jul 2026 10:13:00 19 Jul 2026 Sample Transfer received -- 4,752.75 241,888.18) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 533 Td (20 Jul 2026 11:20:00 20 Jul 2026 Sample Transfer fee 20.25 -- 241,867.93) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 516 Td (27 Jul 2026 09:09:00 27 Jul 2026 Sample Home expenses 6,466.75 -- 235,401.18) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 499 Td (28 Jul 2026 10:16:00 28 Jul 2026 Sample Transfer received -- 4,795.50 240,196.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 482 Td (07 Aug 2026 10:49:00 07 Aug 2026 Sample Wallet top-up -- 28,650.00 268,846.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 465 Td (08 Aug 2026 11:56:00 08 Aug 2026 Sample Transfer received -- 4,756.50 273,603.18) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 448 Td (16 Aug 2026 10:52:00 16 Aug 2026 Sample Grocery payment 3,401.32 -- 270,201.86) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 431 Td (17 Aug 2026 11:59:00 17 Aug 2026 Sample Subscription 500.80 -- 269,701.06) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 414 Td (25 Aug 2026 10:55:00 25 Aug 2026 Sample Transfer received -- 4,789.00 274,490.06) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 397 Td (26 Aug 2026 11:02:00 26 Aug 2026 Sample Transfer fee 56.50 -- 274,433.56) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 380 Td (27 Aug 2026 09:09:00 27 Aug 2026 Sample Home expenses 6,426.25 -- 268,007.31) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 363 Td (03 Sep 2026 09:21:00 03 Sep 2026 Sample Wallet top-up -- 28,500.00 296,507.31) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 346 Td (04 Sep 2026 10:28:00 04 Sep 2026 Sample Grocery payment 3,400.32 -- 293,106.99) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 329 Td (05 Sep 2026 11:35:00 05 Sep 2026 Sample Subscription 499.80 -- 292,607.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 312 Td (06 Sep 2026 09:42:00 06 Sep 2026 Sample Transfer received -- 4,754.75 297,361.94) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 295 Td (13 Sep 2026 10:31:00 13 Sep 2026 Sample Transfer fee 50.75 -- 297,311.19) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 278 Td (14 Sep 2026 11:38:00 14 Sep 2026 Sample Home expenses 6,468.75 -- 290,842.44) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 261 Td (15 Sep 2026 09:45:00 15 Sep 2026 Sample Transfer received -- 4,797.50 295,639.94) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 244 Td (22 Sep 2026 10:34:00 22 Sep 2026 Sample Transport 708.25 -- 294,931.69) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 227 Td (23 Sep 2026 11:41:00 23 Sep 2026 Sample Grocery payment 3,394.07 -- 291,537.62) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 210 Td (24 Sep 2026 09:48:00 24 Sep 2026 Sample Transfer received -- 4,792.00 296,329.62) Tj ET
+BT /F1 12 Tf 0.36 0.12 0.33 rg 40 34 Td (Page 3 of 4   |   FICTIONAL ONLY) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3878 >>
+stream
+0.36 0.12 0.33 rg 22 708 568 65 re f
+BT /F1 29 Tf 1 1 1 rg 40 738 Td (FICTIONAL PRACTICE SAMPLE) Tj ET
+BT /F1 12 Tf 1 1 1 rg 40 719 Td (Created for upload practice. Never issued by a bank.) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 686 Td (Parser format: OPay) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 669 Td (Currency: NGN) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 652 Td (Fictional activity and example balances) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 635 Td (02 Oct 2026 11:14:00 02 Oct 2026 Sample Wallet top-up -- 28,550.00 324,879.62) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 618 Td (03 Oct 2026 09:21:00 03 Oct 2026 Sample Subscription 546.30 -- 324,333.32) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 601 Td (11 Oct 2026 11:17:00 11 Oct 2026 Sample Transfer received -- 4,786.25 329,119.57) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 584 Td (12 Oct 2026 09:24:00 12 Oct 2026 Sample Transfer fee 53.75 -- 329,065.82) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 567 Td (13 Oct 2026 10:31:00 13 Oct 2026 Sample Home expenses 6,471.75 -- 322,594.07) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 550 Td (20 Oct 2026 11:20:00 20 Oct 2026 Sample Transfer received -- 4,780.75 327,374.82) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 533 Td (21 Oct 2026 09:27:00 21 Oct 2026 Sample Transport 711.25 -- 326,663.57) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 516 Td (22 Oct 2026 10:34:00 22 Oct 2026 Sample Grocery payment 3,397.07 -- 323,266.50) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 499 Td (01 Nov 2026 10:07:00 01 Nov 2026 Sample Wallet top-up -- 28,600.00 351,866.50) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 482 Td (08 Nov 2026 11:56:00 08 Nov 2026 Sample Transfer received -- 4,779.75 356,646.25) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 465 Td (09 Nov 2026 09:03:00 09 Nov 2026 Sample Transfer fee 47.25 -- 356,599.00) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 448 Td (10 Nov 2026 10:10:00 10 Nov 2026 Sample Home expenses 6,465.25 -- 350,133.75) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 431 Td (18 Nov 2026 09:06:00 18 Nov 2026 Sample Transfer received -- 4,779.00 354,912.75) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 414 Td (19 Nov 2026 10:13:00 19 Nov 2026 Sample Transport 709.50 -- 354,203.25) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 397 Td (20 Nov 2026 11:20:00 20 Nov 2026 Sample Grocery payment 3,395.32 -- 350,807.93) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 380 Td (27 Nov 2026 09:09:00 27 Nov 2026 Sample Transfer received -- 4,773.50 355,581.43) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 363 Td (28 Nov 2026 10:16:00 28 Nov 2026 Sample Cash withdrawal 2,068.25 -- 353,513.18) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 346 Td (06 Dec 2026 09:42:00 06 Dec 2026 Sample Wallet top-up -- 28,650.00 382,163.18) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 329 Td (07 Dec 2026 10:49:00 07 Dec 2026 Sample Transfer fee 45.50 -- 382,117.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 312 Td (08 Dec 2026 11:56:00 08 Dec 2026 Sample Home expenses 6,463.50 -- 375,654.18) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 295 Td (15 Dec 2026 09:45:00 15 Dec 2026 Sample Transfer received -- 4,772.50 380,426.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 278 Td (16 Dec 2026 10:52:00 16 Dec 2026 Sample Transport 703.00 -- 379,723.68) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 261 Td (17 Dec 2026 11:59:00 17 Dec 2026 Sample Grocery payment 3,388.82 -- 376,334.86) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 244 Td (24 Dec 2026 09:48:00 24 Dec 2026 Sample Transfer received -- 4,767.00 381,101.86) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 227 Td (25 Dec 2026 10:55:00 25 Dec 2026 Sample Cash withdrawal 2,061.75 -- 379,040.11) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 210 Td (26 Dec 2026 11:02:00 26 Dec 2026 Sample Transfer fee 39.25 -- 379,000.86) Tj ET
+BT /F2 10 Tf 0.15 0.1 0.19 rg 40 193 Td (27 Dec 2026 09:09:00 27 Dec 2026 Sample Transfer received -- 4,781.25 383,782.11) Tj ET
+BT /F1 12 Tf 0.36 0.12 0.33 rg 40 34 Td (Page 4 of 4   |   FICTIONAL ONLY) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000209 00000 n 
+0000000277 00000 n 
+0000000413 00000 n 
+0000004609 00000 n 
+0000004745 00000 n 
+0000008323 00000 n 
+0000008460 00000 n 
+0000012275 00000 n 
+0000012413 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+16343
+%%EOF

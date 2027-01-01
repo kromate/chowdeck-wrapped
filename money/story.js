@@ -1,5 +1,3 @@
-import { archetype } from './year.js'
-
 const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
 export const palettes=[
   ['#fff5d9','#00634b','#ffd635'],['#fff0e5','#a52a13','#ffad5b'],
@@ -26,29 +24,47 @@ const orders = [
 ]
 
 function choosePersona(s, days, busiest, quiet, choose) {
-  if (s.days === 1) return ['The one-day wonder', 'All the action in this statement happened on one day. That’s a whole episode.']
-  const [base] = archetype(s)
-  const baseCaption = {
-    'Weekend headliner': `${format(s.weekend)} of ${count(s.count, 'transaction')} landed on a weekend. Cue the weekend soundtrack.`,
-    'The steady beat': `This statement has activity across ${count(s.active, 'month')}. You kept the beat going.`,
-    'The scene stealer': `${count(s.peak, 'transaction')} landed in the busiest month. That chapter got the spotlight.`,
-    'City in motion': `With ${count(s.days, 'active day')}, there was plenty of motion in this issue.`,
-    'The pace setter': `${count(s.count, 'transaction')} across ${count(s.days, 'active day')}. Your wallet set its own pace.`,
-  }
-  const options = [[base, baseCaption[base]]]
-  if (days.length === 1 && s.days >= 5 && busiest * 3 >= s.count) {
-    options.push([`${days[0]} headliner`, `Across this statement, ${days[0]} led with ${count(busiest, 'transaction')}.`])
-  }
-  if (s.longest >= 14) options.push(['The marathoner', `You had transactions on ${count(s.longest, 'day')} in a row. Your wallet went the distance.`])
-  if (s.days === s.count) options.push(['One take wonder', 'One transaction on each active day. No second takes.'])
-  if (s.active === 12) options.push(['The year regular', 'Every month had at least one transaction. You made the whole calendar a cast member.'])
-  if (s.weekdays.every(Boolean)) options.push(['The all-week cast', 'Every day of the week shows up in these rows. Everybody got a speaking part.'])
-  if (s.dailyPeak >= 4 && s.dailyPeak * 8 >= s.count) {
-    options.push(['The big-scene lead', `${count(s.dailyPeak, 'transaction')} on the busiest date. That day knew how to hold a scene.`])
-  }
-  if (quiet > 25 && quiet > s.days) options.push(['The quiet cut', `Between the first and last rows, ${count(quiet, 'day')} had no listed transaction. Every comic needs a pause.`])
-  if (s.count <= 6) options.push(['The short feature', `${count(s.count, 'transaction')} is enough for a feature of its own.`])
-  return choose(options)
+  if(s.days===1)return ['The one-day wonder','One day. A whole plot. You did the cameo and still got top billing.','One scene and I stole the show.']
+  if(s.outCount>=5 && BigInt(s.largestDebit)*2n>=BigInt(s.outgoing))return [
+    'Big Move Boss','One debit matched or beat all the others combined. Even the plot twist had a plot twist.','I make an entrance. My wallet follows.']
+  if(s.weekend*5>=s.count*2 && s.count>=4)return [
+    'Weekend Minister',`Your wallet elected you Minister of Enjoyment. ${format(s.weekend)} of ${format(s.count)} moves landed on a weekend.`,'My weekends have their own budget committee.']
+  if(s.longest>=20)return ['The Streak Keeper',`You made a move ${format(s.longest)} days in a row. Even your calendar needed a water break.`,'My calendar asked for a day off.']
+  if(s.inCount>=s.outCount*2 && s.inCount>=5)return ['Alert Magnet','At least two in every three moves were credits. Your wallet knows how to draw a crowd.','Alerts know my address.']
+  if(s.early*2>=s.count&&s.active>=3)return ['First Week Captain','At least half your moves came in the first seven days of a month. You got there before the chairs.','I arrive before the chairs.']
+  if(s.late*2>=s.count&&s.active>=3)return ['The Closer','At least half your moves landed after the 21st. You saved the best scene for the last act.','When the credits roll, I walk in.']
+  if(days.length===1 && s.days>=5 && busiest*3>=s.count)return [days[0]+' Headliner',`${days[0]} took the lead with ${count(busiest,'move')}. If the week had a stage, that was your night.`,days[0]+' is my main character.']
+  if(s.dailyPeak>=4&&s.dailyPeak*8>=s.count)return ['One Day Festival',`${count(s.dailyPeak,'move')} on a single date. Your wallet turned one square on the calendar into a whole festival.`,'One day. A whole festival.']
+  if(s.active>1&&s.peak*3>s.count)return ['The Scene Stealer','One month claimed over a third of your moves. Somebody get that month its own spin-off.','One chapter stole my whole show.']
+  const cast=[]
+  if(s.longest>=7)cast.push(['The Marathoner',`A streak of ${format(s.longest)} days. Your wallet turned a quick errand into a long-distance event.`,'I went the distance.'])
+  if(s.days===s.count)cast.push(['One Take Wonder','One move on each active day. No retakes. No blooper reel. Someone call the director.','I got it on the first take.'])
+  if(s.active===12)cast.push(['The Resident DJ','Every month made the setlist. Your wallet kept the whole year on the dance floor.','Twelve months. No skips.'])
+  if(s.weekdays.every(Boolean))cast.push(['Seven Day Star','Monday through Sunday, every day of the week made an appearance. Your wallet works the circuit.','I had a gig every day of the week.'])
+  if(s.outCount>=16 && BigInt(s.largestDebit)*8n<BigInt(s.outgoing))cast.push(['Small Small CEO','No single debit took even an eighth of the total. Small small, the whole story came together.','Small small, I built a whole season.'])
+  if(quiet>25&&quiet>s.days)cast.push(['The Silent Operator',`${count(quiet,'day')} between your first and last moves had no action. You know how to keep them guessing.`,'I move quietly. The sequel is loud.'])
+  if(s.days>=150)cast.push(['The City Runner',`You showed up on ${count(s.days,'different day')}. Even the danfo driver asked for your route.`,'Catch me if you can.'])
+  if(s.active>=9&&s.peak*5<=s.count)cast.push(['Rhythm Captain','No month had more than a fifth of your moves. You kept the beat without a drum solo.','I set the tempo.'])
+  if(cast.length)return choose(cast)
+  return s.count<=6 ? ['The Cameo Kingpin','Just a handful of moves. Some people only need a few lines to steal the scene.','I make my cameos count.'] :
+    ['The Pace Setter',`${count(s.count,'move')} across ${count(s.days,'active day')}. Your wallet likes to set its own tempo.`,'I move to my own beat.']
+}
+
+function signature(s){
+  if(s.active===1)return ['Guest appearance','Just one month on this statement. A short film still deserves a premiere.']
+  if(s.active===12)return ['No skips','Every month made the soundtrack. January started it. December brought it home.']
+  if(s.late>s.early)return ['Closing act','The last stretch of the month, from the 22nd on, saw more action than the first week.']
+  if(s.early>s.late)return ['First on set','The first week of the month was busier than the stretch from the 22nd on. You came ready.']
+  return ['Perfect timing','The first week and the stretch from the 22nd on tied for moves. Your wallet likes symmetry.']
+}
+
+function twist(s){
+  if(s.days===1)return ['One and done','All that action fits on a single date. Blink and you might miss it.']
+  if(s.outCount>=5 && BigInt(s.largestDebit)*2n>=BigInt(s.outgoing))return ['Plot twist!','One debit did at least half the heavy lifting. Was it a transfer? Only you know that backstory.']
+  if(s.inCount===s.outCount)return ['Double act','Exactly as many credits as debits. The two sides of your wallet rehearsed this.']
+  if(s.inCount>s.outCount)return ['The welcome party','Credits outnumbered debits. Your wallet spent more time opening the door than waving goodbye.']
+  if(s.outCount>=s.inCount*3)return ['Dispatch mode','At least three in four moves were debits. Your wallet stayed on the road. Transfers count too.']
+  return ['Always in motion','There were more debits than credits. Your wallet had places to be. Transfers count too.']
 }
 
 function chooseInsights(s, days, busiest, quiet, choose) {
@@ -84,7 +100,7 @@ function chooseInsights(s, days, busiest, quiet, choose) {
 }
 
 export function comic(s) {
-  // Counts and activity patterns give the same statement a stable issue, independent of money amounts.
+  // A stable issue uses activity, including relative concentration. No monetary values enter a panel.
   let state = 37
   for (const n of [s.year,s.days,s.weekend,s.inCount,s.outCount,s.longest,s.dailyPeak,...s.weekdays,...s.monthly.map(m => m.count)]) {
     state = Math.imul(state ^ n, 16777619) >>> 0
@@ -100,14 +116,14 @@ export function comic(s) {
   const quiet = span - s.days
   const [focus, aside] = chooseInsights(s, days, busiest, quiet, choose)
   const title = choosePersona(s, days, busiest, quiet, choose)
-  const page = (frame, heading, body, amount = null) => ({
-    frame, heading, body, amount, speech: choose(speech[frame]), art: choose(editions), palette: pick(palettes.length),
+  const page = (frame, heading, body) => ({
+    frame, heading, body, speech: choose(speech[frame]), art: choose(editions), palette: pick(palettes.length),
   })
   const dayText = s.days === 1 ? 'one day' : count(s.days, 'different day')
   const start = page(0, count(s.count, 'move'), `Your wallet clocked ${s.count === 1 ? 'one transaction' : count(s.count, 'transaction')} across ${dayText}.`)
   const pages = {
-    in: page(1, 'Money in', s.inCount ? `${choose(['Cue the alert.', 'Money came through.', 'Incoming scene.'])} ${count(s.inCount, 'credit')} landed in this account, including transfers in.` : 'No credits appear in these rows.', s.incoming),
-    out: page(2, 'Money out', s.outCount ? `${choose(['Over to the outflow.', 'Off it went.', 'Cut to the other side.'])} ${count(s.outCount, 'debit')} left this account, including transfers and fees.` : 'No debits appear in these rows.', s.outgoing),
+    in: page(1, ...signature(s)),
+    out: page(2, ...twist(s)),
     peak: {...page(3, s.peaks.length === 1 ? s.peaks[0] : `${s.peaks.length} months tied`,
       s.active === 1 ? `The only active month in these rows, with ${count(s.count, 'transaction')}.` :
       s.peaks.length === 1 ? `Your busiest month packed in ${count(s.peak, 'transaction')}. The spotlight is all yours.` :
@@ -115,7 +131,13 @@ export function comic(s) {
     focus: page(...focus.slice(1)),
     aside: page(...aside.slice(1)),
   }
-  const finish = page(5, ...title)
+  const finish = {...page(5, title[0], title[1]),motto:title[2]}
+  // Each character gets a closing illustration to suit their title.
+  if(/DJ|Rhythm|Minister|Headliner/.test(title[0]))finish.illustration=4
+  if(/Runner|Marathoner|Pace|Streak/.test(title[0]))finish.illustration=2
+  if(/Magnet|Small Small/.test(title[0]))finish.illustration=1
+  if(/Silent|Closer/.test(title[0]))finish.illustration=3
+  if(title[0]==='The Resident DJ')finish.art='day'
   const order = choose(orders)
   return [start, ...order.map(beat => pages[beat]), finish]
 }
