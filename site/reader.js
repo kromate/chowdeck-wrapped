@@ -167,15 +167,15 @@ function cover(animate=true){
  drop(); $('spread').dataset.view='cover'
  $('progress').hidden=$('back').hidden=$('stats').hidden=$('numbers').hidden=true
  $('cast').hidden=$('mine').hidden=false
- $('mode').textContent='Sample issue';$('issue').textContent='2026'
+ $('mode').textContent='Your recap';$('issue').textContent='2026'
  headline(['My year on','Chowdeck'])
  $('narrative').textContent=['I said I’d cook more. My pot kept the receipts.','I promised to cook on Saturdays. My pot set an alarm.','I put the kitchen to bed at ten. My appetite had other plans.','My pot knows the sound of that takeaway bag.'][sample]
  Array.from($('cast').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sample)))
- actionLabel('Read sample')
+ actionLabel('No, read sample')
  $('home').setAttribute('aria-label','Allworld Comics cover')
  if(ready)picture(books[sample],0,animate)
  if(animate)scrollTo(0,0)
- if(prev)$('next').focus({preventScroll:true})
+ if(prev)$('connectAccount').focus({preventScroll:true})
 }
 function show(n){
  if(n<0||n>6||!year)return
@@ -299,6 +299,18 @@ $('source').onclick=()=>{
 }
 $('modal').addEventListener('close',()=>{if(!$('modal').open){stopJob();$('details').replaceChildren()}})
 $('close').onclick=()=>{stopJob();$('modal').close()}
+$('connectAccount').onclick=()=>{
+ modal('Connect your Chowdeck account',[
+  'Account connection is currently unavailable.',
+  'A Chowdeck login code can give access to your full account. Enter it only on Chowdeck.',
+  'You can still make your recap with an order file. Allworld reads the file in this tab without uploading or saving it.'
+ ])
+ $('details').append(
+  button('Use order file',()=>{$('modal').close();help()},true),
+  button('No, read sample',()=>{$('modal').close();$('next').click();$('headline').focus()})
+ )
+ $('modal').scrollTop=0
+}
 $('mine').onclick=help
 $('expand').hidden=!document.fullscreenEnabled
 $('expand').onclick=async()=>{

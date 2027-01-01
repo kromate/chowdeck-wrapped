@@ -4,7 +4,7 @@ An independent, open-source comic by Allworld. This is not an official Chowdeck 
 
 ## Try it
 
-Use **Read sample** to explore four fictional issues. **Use order file** accepts one CSV, tab-separated or JSON history file. Read the [Chowdeck support instructions](https://help.chowdeck.com/en/articles/11895163-how-to-view-your-order-history-and-receipts) to ask for a history summary. Its format is not guaranteed. [Example CSV](site/example.csv) is fictional.
+Use **No, read sample** to explore four fictional issues. **Use order file** accepts one CSV, tab-separated or JSON history file. Read the [Chowdeck support instructions](https://help.chowdeck.com/en/articles/11895163-how-to-view-your-order-history-and-receipts) to ask for a history summary. Its format is not guaranteed. [Example CSV](site/example.csv) is fictional.
 
 Use one row per order with unique order_id, created_at, vendor_name and status. For JSON use an array or an object with an orders array. Use ISO dates with a time, such as 2026-04-21 19:30. Times without a zone are interpreted in Lagos. Files must be UTF-8 and at most 5 MiB. Results reflect the file only. The reader cannot verify a complete year or the file owner.
 
@@ -16,7 +16,7 @@ On the final panel, **Share stats** opens your device’s share sheet when it su
 
 ## History integration
 
-The public comic does not require an Allworld or GoalMatic account. It has no phone form, sign-in redirect or account test. Chowdeck’s [documented order tools](https://chowdeck-api.readme.io/docs/mcp-tools) need known order IDs. The comic cannot currently fetch a customer's history automatically.
+The public comic does not require an Allworld or GoalMatic account. **Connect your account** explains the privacy implications and directs visitors to the available options. It does not collect phone numbers or login codes. Chowdeck’s [documented order tools](https://chowdeck-api.readme.io/docs/mcp-tools) need known order IDs. The comic cannot currently fetch a customer's history automatically.
 
 [recap.mjs](recap.mjs) is a server library for a provider-authorized, read-only history source. It is not a public endpoint. A trusted caller must obtain user consent and supply a request-scoped reader with `readPage({page, perPage, signal})` and `release()`. Never accept a customer session, login code or arbitrary API address from the browser. A provider connection is not included.
 

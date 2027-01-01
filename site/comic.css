@@ -40,8 +40,13 @@ h1 span:last-child{color:var(--hero)}
 #cast button[aria-pressed=true]{color:var(--hero)}
 #cast button:hover canvas{transform:translateY(-3px)}
 #controls{display:flex;gap:clamp(10px,1.3vw,24px);align-items:center;flex-wrap:wrap}
-#next{padding:0 24px;min-height:clamp(52px,6.8vh,72px);background:var(--black);color:#fffaf0;border:2px solid var(--black);font-size:clamp(16px,3.5cqw,22px);gap:18px;box-shadow:4px 4px var(--hero)}
-#next:hover{background:var(--hero)}
+#next,#connectAccount{padding:0 24px;min-height:clamp(52px,6.8vh,72px);background:var(--black);color:#fffaf0;border:2px solid var(--black);font-size:clamp(16px,3.5cqw,22px);gap:18px;box-shadow:4px 4px var(--hero)}
+#next:hover,#connectAccount:hover{background:var(--hero)}
+#connectAccount{justify-self:start;max-width:100%}
+#spread:not([data-view=cover]) #connectAccount,#spread:has(#next[hidden]) #connectAccount{display:none}
+#spread[data-view=cover] #next{min-height:44px;padding:0 4px;border:none;background:none;color:inherit;box-shadow:none;gap:6px;font-size:clamp(14px,3cqw,18px)}
+#spread[data-view=cover] #next:hover span{text-decoration:underline;text-underline-offset:4px}
+#spread[data-view=cover] #next svg{width:18px}
 #back{border-radius:50%;border:2px solid;padding:0}
 #back svg{transform:rotate(180deg)}
 #mine svg{width:18px}#mine,#stats{font-size:clamp(14px,3cqw,18px)}
@@ -89,7 +94,7 @@ pre{font:13px/1.6 monospace;max-height:38dvh;white-space:pre-wrap;overflow-wrap:
  #cast button canvas{aspect-ratio:1.5}
  #cast button{font-size:13px;gap:6px}
  #controls{gap:10px}
- #next{min-height:50px;gap:10px;padding:0 16px;font-size:16px}
+ #next,#connectAccount{min-height:50px;gap:10px;padding:0 16px;font-size:16px}
  #mine,#stats{font-size:14px;padding:0 4px}
  #progress{position:absolute;top:-32px;left:5%;right:5%;gap:6px;margin:0;z-index:1}
  #progress button{align-items:end;padding-bottom:6px}
@@ -133,7 +138,7 @@ pre{font:13px/1.6 monospace;max-height:38dvh;white-space:pre-wrap;overflow-wrap:
  #spread[data-view=stats] #content{gap:9px}
  #spread[data-view=stats] dl{grid-template-columns:1.5fr 1fr}
  #stats{padding:0}
- #next{gap:8px}
+ #next,#connectAccount{gap:8px}
  #spread[data-view=stats] #narrative{font-size:20px}
 }
 @media(max-width:820px) and (max-height:730px){
@@ -141,7 +146,7 @@ pre{font:13px/1.6 monospace;max-height:38dvh;white-space:pre-wrap;overflow-wrap:
  #content,#spread[data-view=stats] #content{gap:10px}
  footer{font-size:11px;margin-top:12px}
  #narrative{font-size:17px}
- #next{min-height:46px;font-size:15px;padding:0 12px}
+ #next,#connectAccount{min-height:46px;font-size:15px;padding:0 12px}
  #cast button canvas{aspect-ratio:1.7}
  #progress{top:-31px}
  #spread[data-view=stats] dt,#spread[data-view=stats] dd{padding:4px 0}
@@ -186,7 +191,7 @@ pre{font:13px/1.6 monospace;max-height:38dvh;white-space:pre-wrap;overflow-wrap:
  #cast button{font-size:12px;gap:4px}
  #cast button canvas{aspect-ratio:2}
  #controls{gap:8px}
- #next{min-height:44px;gap:6px;padding:0 12px;font-size:15px}
+ #next,#connectAccount{min-height:44px;gap:6px;padding:0 12px;font-size:15px}
  #mine,#stats{font-size:14px;padding:0;gap:5px}
  #progress,#spread[data-view=stats] #progress{position:relative;inset:auto;margin:-15px 0 -6px}
  #progress button{padding:0;align-items:center}
