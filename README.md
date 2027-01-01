@@ -1,4 +1,14 @@
-# My 2026 on Chowdeck
+# Money in Motion · Allworld Comics
+
+[Open the app](https://joinallworld.com/money/) · [Read the source and verification notes](./money/README.md)
+
+The current app reads a Nigerian bank statement on your device and makes a comic. Only the **money/** directory is used in the release. It has no account connection, order API or sign-in.
+
+---
+
+## Archived project · My 2026 on Chowdeck
+
+The following notes describe the previous implementation. The old URL now leads to Money in Motion.
 
 An independent, open-source comic by Allworld. This is not an official Chowdeck year in review. [Open the comic](https://joinallworld.com/chowdeck/).
 
